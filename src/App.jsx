@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import './App.css'
+import { supabase } from './supabaseClient'
 import featureGraphic from './assets/feature_graphic.png'
 
 const compilageLogo = '/compilage_logo.svg'
@@ -661,18 +662,41 @@ function seededParticleValue(index, offset) {
             });
             const [submitting, setSubmitting] = useState(false);
             const [submitted, setSubmitted] = useState(false);
+            const [submitError, setSubmitError] = useState(null);
 
-            const handleSubmit = (e) => {
+            const handleSubmit = async (e) => {
                 e.preventDefault();
                 setSubmitting(true);
+                setSubmitError(null);
                 
-                setTimeout(() => {
-                    setSubmitting(false);
-                    setSubmitted(true);
-                    setFormData({ name: '', email: '', message: '' });
-                    
-                    setTimeout(() => setSubmitted(false), 3000);
-                }, 1500);
+                if (supabase) {
+                    try {
+                        const { error } = await supabase
+                            .from('enquiries')
+                            .insert([
+                                { name: formData.name, email: formData.email, message: formData.message }
+                            ]);
+                        
+                        if (error) throw error;
+                        
+                        setSubmitting(false);
+                        setSubmitted(true);
+                        setFormData({ name: '', email: '', message: '' });
+                        setTimeout(() => setSubmitted(false), 3000);
+                    } catch (err) {
+                        console.error('Error saving enquiry:', err);
+                        setSubmitError(err.message || 'Failed to submit enquiry. Please try again.');
+                        setSubmitting(false);
+                    }
+                } else {
+                    // Fallback mock submission when Supabase keys are not set
+                    setTimeout(() => {
+                        setSubmitting(false);
+                        setSubmitted(true);
+                        setFormData({ name: '', email: '', message: '' });
+                        setTimeout(() => setSubmitted(false), 3000);
+                    }, 1500);
+                }
             };
 
             return (
@@ -728,6 +752,13 @@ function seededParticleValue(index, offset) {
                                             required
                                         ></textarea>
                                     </div>
+
+                                    {submitError && (
+                                        <div className="text-red-400 text-sm bg-red-950/30 border border-red-900/50 rounded-xl p-3 flex items-center gap-2">
+                                            <i className="fas fa-exclamation-circle"></i>
+                                            <span>{submitError}</span>
+                                        </div>
+                                    )}
 
                                     <button
                                         type="submit"
