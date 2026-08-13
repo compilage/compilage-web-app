@@ -3,6 +3,7 @@ import './App.css'
 import { supabase } from './supabaseClient'
 import featureGraphic from './assets/feature_graphic.png'
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 const compilageLogo = '/compilage_logo.svg'
 const particleColors = ['#58a6ff', '#a371f7', '#f78166']
@@ -980,6 +981,7 @@ function seededParticleValue(index, offset) {
                     <ContactSection />
                     <Footer />
                     <Analytics />
+                    <SpeedInsights />
                 </div>
             );
         }
