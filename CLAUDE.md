@@ -1,6 +1,6 @@
 # Compilage website
 
-Marketing site for Compilage, an independent software maker in India, and its Android password manager, Bynox. React, TypeScript, Vite and Motion. See `README.md` for commands, the file map and how to reroute the track.
+Marketing site for Compilage, a software design company in India, and its projects: Bynox (Android password manager) and Som (offline personal assistant for Android, in progress). React, TypeScript, Vite and Motion. See `README.md` for commands, the file map and how to reroute the track.
 
 ## Working rules
 
@@ -13,10 +13,13 @@ Marketing site for Compilage, an independent software maker in India, and its An
 
 - **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links).
 - **Four pages:** Home, Bynox, About, Contact. Each has its own HTML entry with its title and description; navigation between them is client-side (`src/nav.tsx`, `src/App.tsx`).
-- **Colour:** solid violet and blue, with teal reserved for Bynox. Light and dark themes; the site follows the device until the visitor uses the header button.
+- **Call Compilage a company**, never an "independent software maker". Call the work "our projects", not "what we make".
+- **Home is about the company.** Bynox features belong on the Bynox page.
+- **Colour:** violet and blue, with teal reserved for Bynox. Light and dark themes; the site follows the device until the visitor uses the header button.
+- **Glass:** only the header, the company section on Home and the Bynox page. Everything else stays solid. Use the `.glass` class, which has no live blur. Only the header and the Bynox shield use `backdrop-filter`; the cards on Home paint their frost and streak (`src/parts/Cards.tsx`), because live blur and inset shadows there dropped frames.
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.
 - **On the Bynox page the track stops at Password Manager.** Only a dotted line reaches Authenticator, because it is planned, not released.
-- Phone screens are illustrations with sample data and are captioned that way.
+- The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" uses the owner's real screenshots, uncropped, in the order Dashboard, Language, Autofill, Theme. Ask before adding others.
 
 ## Motion rules
 
@@ -31,6 +34,7 @@ Marketing site for Compilage, an independent software maker in India, and its An
 - Do not use `whileInView` on an element that starts fully hidden by `clip-path`; it never counts as in view. Observe its parent.
 - Colours that change with the theme must be CSS variables, with a value in both `:root` and `:root[data-theme="dark"]`.
 - The script in the head of each HTML file sets the theme before first paint. Keep all four copies the same, and keep its bar colours in step with `BAR` in `src/theme.tsx`.
+- The track is drawn in short pieces (`Stroke` in `src/Track.tsx`) so scrolling repaints little. Do not merge them into one path, and do not read page sizes inside scroll handlers.
 - Analytics scripts (`/_vercel/...`) return 404 locally. That is expected.
 
 ## Checking changes

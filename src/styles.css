@@ -21,6 +21,20 @@
     --lane-teal-1: #7fe0cd;
     --lane-bynox-0: #1d7468;
     --lane-bynox-1: #45b8a7;
+    --lane-company-0: #a994ff;
+    --lane-company-1: #7db4ff;
+    --icon-violet: #8a6cf0;
+    --icon-blue: #4c93f2;
+    --icon-play: #fff;
+    --company: #38278a;
+    --card-top: #6450bd;
+    --card-low: #4b399f;
+    --streak: #7a7be6;
+    --glow: rgba(127, 224, 205, 0.5);
+    --glass: rgba(255, 255, 255, 0.5);
+    --glass-edge: rgba(255, 255, 255, 0.85);
+    --glass-shade: rgba(23, 60, 70, 0.28);
+    --bar: rgba(243, 244, 252, 0.72);
     color-scheme: light;
     --display: "Funnel Display Variable", system-ui, sans-serif;
     --lane-gap: 20px;
@@ -44,6 +58,15 @@
     --arc: #6248d6;
     --lane-bynox-0: #3a9b8d;
     --lane-bynox-1: #7fe0cd;
+    --company: #241a5c;
+    --card-top: #4c3f8c;
+    --card-low: #372c70;
+    --streak: #6263c4;
+    --glow: rgba(31, 138, 122, 0.4);
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-edge: rgba(255, 255, 255, 0.18);
+    --glass-shade: rgba(0, 0, 0, 0.5);
+    --bar: rgba(16, 14, 34, 0.72);
     color-scheme: dark;
 }
 @media (max-width: 900px) {
@@ -140,6 +163,21 @@ main:focus {
     transform: none;
 }
 
+/* Glass: the colour behind shows through. Live blur is slow while scrolling, so only the
+   header and the shield, where the track passes behind, use it */
+.glass {
+    border: 1px solid var(--glass-edge);
+    background: var(--glass);
+    box-shadow: 0 16px 28px -20px var(--glass-shade);
+}
+.company,
+.vault,
+.bhero {
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-edge: rgba(255, 255, 255, 0.26);
+    --glass-shade: rgba(0, 0, 0, 0.45);
+}
+
 /* Track */
 .track {
     position: relative;
@@ -151,6 +189,7 @@ main:focus {
     top: 0;
     left: 0;
     z-index: 1;
+    will-change: transform;
     pointer-events: none;
     fill: none;
     stroke-width: var(--lane);
@@ -194,7 +233,10 @@ header {
     align-items: center;
     height: 72px;
     padding-inline: calc(var(--gut) - 22px);
-    background: var(--bg);
+    border-bottom: 1px solid var(--glass-edge);
+    background: var(--bar);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
 }
 .logo {
     display: flex;
@@ -383,11 +425,93 @@ footer a:hover {
     font-size: clamp(38px, 5vw, 78px);
 }
 
-/* Bynox on the home page */
+/* Company, on the home page */
+.company {
+    --arc: #fff;
+    --icon-violet: #c3b4ff;
+    --icon-blue: #9cc2fb;
+    --icon-play: #2a1c70;
+    padding: var(--gap) var(--pad);
+    background: radial-gradient(60% 80% at 88% 10%, rgba(76, 147, 242, 0.4), transparent), radial-gradient(60% 90% at 8% 100%, rgba(138, 108, 240, 0.55), transparent), var(--company);
+    color: #fff;
+}
+.company :focus-visible {
+    outline-color: #fff;
+}
+.company h2 {
+    max-width: 17ch;
+}
+.company p {
+    color: #e6e1fd;
+}
+.company .card p {
+    color: #fff;
+}
+.company > p {
+    margin-top: 20px;
+    font-size: clamp(19px, 1.6vw, 23px);
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 56px;
+}
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 28px;
+    background: linear-gradient(160deg, var(--card-top), var(--card-low));
+}
+.card > * {
+    position: relative;
+}
+.card > .streak {
+    position: absolute;
+    inset: 32px 0 auto;
+    height: 98px;
+    background: linear-gradient(transparent, var(--streak) 50%, transparent);
+}
+.card svg {
+    display: block;
+    width: 120px;
+    overflow: visible;
+}
+.card h3 {
+    margin: 30px 0 8px;
+}
+.way.behind {
+    top: 82px;
+    left: calc(var(--gut) - var(--pad));
+}
+.way.below,
+.way.turn {
+    display: none;
+    bottom: 40px;
+}
+.company .btn.main {
+    border-color: #fff;
+    background: #fff;
+    color: #38278a;
+}
+.company .btn.main:hover {
+    border-color: #e4e3fb;
+    background: #e4e3fb;
+}
+
+/* Bynox features */
 .vault,
 .bhero {
     background: var(--teal);
     color: var(--paper);
+}
+.bhero {
+    background: radial-gradient(45% 50% at 76% 50%, rgba(58, 155, 141, 0.6), transparent), var(--teal);
+}
+.vault {
+    background: radial-gradient(50% 50% at 80% 50%, rgba(58, 155, 141, 0.35), transparent), var(--teal);
 }
 .vault :focus-visible,
 .bhero :focus-visible {
@@ -430,7 +554,13 @@ footer a:hover {
 }
 .vault .side {
     grid-area: side;
-    padding-top: 36px;
+    align-self: start;
+    margin-top: 36px;
+    padding: 28px 34px;
+    border-radius: 32px;
+}
+.vault .side p {
+    color: var(--paper);
 }
 .c-top,
 .c-bottom {
@@ -612,9 +742,6 @@ footer a:hover {
     margin-top: 18px;
     font-size: 20px;
 }
-.vault .actions {
-    margin-top: 20px;
-}
 
 /* Ecosystem */
 .eco,
@@ -626,6 +753,18 @@ footer a:hover {
 .road h2 {
     margin-bottom: 40px;
 }
+.eco {
+    scroll-margin-top: 104px;
+}
+.eco h2:focus {
+    outline: none;
+}
+.eco > h3 {
+    color: var(--violet);
+}
+.stop + h3 {
+    margin-top: 48px;
+}
 .stop {
     position: relative;
     display: grid;
@@ -635,11 +774,17 @@ footer a:hover {
     min-height: 200px;
     text-decoration: none;
 }
-.stop h3 {
+.stop h3,
+.stop h4 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
     font-size: clamp(28px, 3.6vw, 54px);
     transition: color 0.2s;
 }
-a.stop:hover h3 {
+a.stop:hover h4 {
     color: var(--violet);
     text-decoration: underline;
     text-decoration-thickness: 3px;
@@ -666,6 +811,33 @@ a.stop:hover h3 {
 }
 .live .station {
     background: var(--live);
+}
+.som .station {
+    background: var(--lilac);
+}
+.tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 14px;
+    border-radius: 16px;
+    background: var(--wash);
+    color: var(--violet);
+    font-size: 16px;
+    font-weight: 600;
+}
+.reply {
+    justify-self: start;
+    display: flex;
+    gap: clamp(8px, 1vw, 14px);
+    padding: clamp(18px, 2.4vw, 34px) clamp(22px, 3vw, 42px);
+    border-radius: 36px 36px 8px 36px;
+    background: var(--lilac);
+}
+.reply i {
+    width: clamp(11px, 1.4vw, 19px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
 }
 .dots {
     display: flex;
@@ -786,25 +958,27 @@ a.stop:hover h3 {
     font-size: clamp(19px, 1.7vw, 24px);
     max-width: 32ch;
 }
-.lock {
+.shield {
     position: relative;
-    align-self: end;
     justify-self: center;
-    width: min(100%, 420px);
-    padding: 0;
-    margin-bottom: 76px;
-    border: 0;
-    background: none;
+    display: grid;
+    place-items: center;
+    width: min(100%, 460px);
+    aspect-ratio: 1;
+    margin-bottom: 48px;
+    border-radius: 50%;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 }
-.lock svg {
-    display: block;
-    width: 100%;
+.shield svg {
+    width: 62%;
     overflow: visible;
+    filter: drop-shadow(0 14px 22px rgba(2, 22, 20, 0.5));
 }
-.lock-out {
+.shield-out {
     position: absolute;
     left: 50%;
-    bottom: 40px;
+    bottom: 14%;
     width: 0;
     height: 0;
 }
@@ -813,6 +987,7 @@ a.stop:hover h3 {
 }
 .work {
     padding: calc(var(--gap) + 40px) 0 0;
+    background: radial-gradient(48% 620px at 78% 420px, var(--glow), transparent), radial-gradient(60% 700px at 24% 62%, var(--glow), transparent);
 }
 .work > h2,
 .work > .cap,
@@ -825,9 +1000,26 @@ a.stop:hover h3 {
     gap: 32px;
     margin-top: 48px;
 }
-.pairs.flip {
-    grid-template-columns: 1fr 1.4fr;
-    margin-top: 0;
+.screens {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 48px var(--pad) 0;
+}
+.screens figure {
+    padding: 14px 14px 22px;
+    border-radius: 34px;
+}
+.screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 5px solid #041917;
+    border-radius: 24px;
+}
+.screens figcaption {
+    padding-inline: 6px;
+    font-size: clamp(19px, 1.6vw, 23px);
 }
 .rail.wide {
     height: calc(var(--gap) + 40px);
@@ -842,8 +1034,6 @@ figcaption {
     height: 340px;
     border-radius: 28px;
     overflow: hidden;
-    background: var(--teal);
-    color: var(--paper);
     padding: clamp(20px, 2.6vw, 36px);
 }
 .site {
@@ -855,7 +1045,7 @@ figcaption {
 .field {
     padding: 14px 20px;
     border-radius: 14px;
-    background: #0f4a44;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
     font-size: clamp(18px, 1.8vw, 24px);
 }
 .url b {
@@ -886,105 +1076,13 @@ figcaption {
     line-height: 1.3;
 }
 .log div + div {
-    border-top: 2px solid #0f4a44;
+    border-top: 2px solid color-mix(in srgb, var(--ink) 16%, transparent);
 }
 .log span {
     display: block;
     font-weight: 400;
     font-size: 17px;
-    color: var(--mint);
-}
-.theme {
-    padding: 0;
-    background: none;
-}
-.ui {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    align-content: center;
-    gap: 14px;
-    padding: 36px;
-}
-.ui.light {
-    background: var(--paper);
-}
-.ui.dark {
-    background: var(--teal);
-}
-.ui b {
-    width: 45%;
-    height: 26px;
-    border-radius: 13px;
-    background: #11695e;
-}
-.ui i {
-    height: 40px;
-    border-radius: 12px;
-    background: #a5e6d9;
-}
-.ui.dark b {
-    background: var(--mint);
-}
-.ui.dark i {
-    background: #17594f;
-}
-.split {
-    position: absolute;
-    inset-block: 0;
-    width: 4px;
-    margin-left: -2px;
-    background: var(--lilac);
-}
-.split::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 44px;
-    height: 44px;
-    margin: -22px;
-    border-radius: 50%;
-    background: var(--lilac);
-}
-.theme input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: ew-resize;
-    touch-action: pan-y;
-}
-.theme:has(:focus-visible) {
-    outline: 3px solid var(--violet);
-    outline-offset: 4px;
-}
-.langs {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    gap: 6px;
-}
-.langs span {
-    position: relative;
-    padding: 10px 20px;
-    font: 600 clamp(24px, 3vw, 44px) / 1.35 var(--display);
-}
-.langs i {
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    background: var(--mint);
-}
-.langs b {
-    position: relative;
-    font-weight: 600;
-    transition: color 0.25s;
-}
-.langs .on b {
-    color: var(--teal);
+    color: var(--green);
 }
 .road .stop {
     min-height: 150px;
@@ -1211,7 +1309,9 @@ figcaption {
         border-radius: 27px;
     }
     .vault .side {
-        padding: 0;
+        margin: 0;
+        padding: 22px 20px;
+        border-radius: 26px;
     }
     .tabs {
         margin-left: -8px;
@@ -1261,20 +1361,55 @@ figcaption {
     .bhero {
         display: block;
         min-height: 0;
-        padding: 48px 20px 0;
+        padding: 48px 20px 88px;
+        background: radial-gradient(75% 38% at 50% 64%, rgba(58, 155, 141, 0.6), transparent), var(--teal);
     }
-    .lock {
+    .shield {
+        width: min(72vw, 300px);
+        margin: 56px auto 0;
+    }
+    .company {
+        padding: 72px var(--pad) 104px 20px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 40px;
+    }
+    .card {
+        padding: 26px;
+    }
+    .card svg {
+        width: 92px;
+    }
+    .card > .streak {
+        display: none;
+    }
+    .way.behind {
+        display: none;
+    }
+    .way.below,
+    .way.turn {
         display: block;
-        width: min(66vw, 280px);
-        margin: 90px auto 60px;
+    }
+    .screens {
+        grid-template-columns: repeat(4, min(62vw, 270px));
+        gap: 16px;
+        margin-right: 0;
+        margin-bottom: -30px;
+        padding: 4px 20px 58px 0;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+    }
+    .screens figure {
+        scroll-snap-align: start;
     }
     .work > h2,
     .work > .cap,
     .pairs {
         margin-right: 20px;
     }
-    .pairs,
-    .pairs.flip {
+    .pairs {
         grid-template-columns: 1fr;
     }
     .work .rail.wide {
@@ -1342,5 +1477,15 @@ figcaption {
     *::before,
     *::after {
         transition: none !important;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass: var(--bg);
+        --bar: var(--bg);
+    }
+    .vault,
+    .bhero {
+        --glass: var(--teal);
     }
 }

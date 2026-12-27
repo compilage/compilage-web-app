@@ -15,7 +15,8 @@ npm run preview   # serve dist/
 | `src/site.ts` | Email, YouTube, GitHub and Google Play links |
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
 | `src/Track.tsx`, `src/route.ts` | The three lanes that follow the page |
-| `src/parts/` | Logo, phone scenes, ecosystem list |
+| `src/parts/` | Logo, principles, Bynox shield, phone scenes, app screenshots, project list |
+| `src/assets/bynox/` | App screenshots, resized only |
 | `*.html` | One entry per page, with its title and description |
 
 ## Dark mode
@@ -28,6 +29,6 @@ Dark colours are the `:root[data-theme="dark"]` block in `src/styles.css`.
 Place `<Way className="left" />` or `<Way className="right" />` where the lanes should cross the page.
 They drop to that height, then run across to that side. `data-start` marks where they begin, and
 `data-end` (three of them) or `data-stop` marks where they finish. Give each full-width section a
-`data-tone` (`light`, `teal` or `bynox`) to set the lane colours over it.
+`data-tone` (`light`, `company`, `teal` or `bynox`) to set the lane colours over it.
 
-The phone screens are illustrations with sample data.
+The phone scenes are illustrations with sample data. The screens under "Inside the app" are real screenshots.

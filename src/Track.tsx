@@ -1,9 +1,9 @@
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react"
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
-import { buildRoute, drawn, type Lane, type Plan } from "./route"
+import { buildRoute, drawn, type Lane, type Piece, type Plan } from "./route"
 
 type Stop = { y: number; tone: string }
-type Geometry = { lanes: Lane[]; stops: Stop[]; w: number; h: number }
+type Geometry = { lanes: Lane[]; stops: Stop[]; w: number; h: number; vh: number; room: number }
 
 function measure(root: HTMLElement): Geometry | null {
     const o = root.getBoundingClientRect()
@@ -59,7 +59,22 @@ function measure(root: HTMLElement): Geometry | null {
         const tone = e.dataset.tone!
         stops.push({ y: b.y, tone }, { y: b.y + b.h, tone })
     }
-    return { lanes, stops, w: o.width, h: o.height }
+    // Kept here because reading page sizes on every scroll frame forces a layout.
+    const vh = window.innerHeight
+    return { lanes, stops, w: o.width, h: o.height, vh, room: document.documentElement.scrollHeight - vh }
+}
+
+/** Lanes are drawn in pieces so that scrolling repaints one short piece, not the whole page height. */
+function Stroke({ piece, lane, stroke }: { piece: Piece; lane: MotionValue<number>; stroke: string }) {
+    const range = useRef(piece)
+    range.current = piece
+    const pathLength = useTransform(() => {
+        const { from, to } = range.current
+        return Math.min(1, Math.max(0, (lane.get() - from) / (to - from)))
+    })
+    // A round cap would show as a dot on a piece that has not started.
+    const opacity = useTransform(pathLength, (v) => (v > 0 ? 1 : 0))
+    return <motion.path d={piece.d} stroke={stroke} style={{ pathLength, opacity }} />
 }
 
 export function Track({ children }: { children: ReactNode }) {
@@ -77,9 +92,8 @@ export function Track({ children }: { children: ReactNode }) {
     const update = useCallback(() => {
         const g = geoRef.current
         if (!g) return
-        const vh = window.innerHeight
+        const { vh, room } = g
         const top = eased.get()
-        const room = document.documentElement.scrollHeight - vh
         const progress = room > 0 ? Math.min(1, Math.max(0, top / room)) : 1
         const y = top + vh * (0.68 + 0.32 * progress)
         const k = intro.get()
@@ -102,14 +116,15 @@ export function Track({ children }: { children: ReactNode }) {
             update()
         }
         run()
-        const ro = new ResizeObserver(() => {
+        const queue = () => {
             if (!raf) raf = requestAnimationFrame(run)
-        })
+        }
+        const ro = new ResizeObserver(queue)
         ro.observe(el)
-        document.fonts?.ready.then(() => {
-            if (!raf) raf = requestAnimationFrame(run)
-        })
+        addEventListener("resize", queue)
+        document.fonts?.ready.then(queue)
         return () => {
+            removeEventListener("resize", queue)
             ro.disconnect()
             cancelAnimationFrame(raf)
         }
@@ -133,9 +148,9 @@ export function Track({ children }: { children: ReactNode }) {
                             </linearGradient>
                         ))}
                     </defs>
-                    {[a, b, c].map((v, i) => (
-                        <motion.path key={i} d={geo.lanes[i].d} stroke={`url(#lane${i === 1 ? 1 : 0})`} style={{ pathLength: v }} />
-                    ))}
+                    {[a, b, c].map((v, i) =>
+                        geo.lanes[i].pieces.map((piece, j) => <Stroke key={piece.d} piece={piece} lane={v} stroke={`url(#lane${i === 1 ? 1 : 0})`} />)
+                    )}
                 </svg>
             )}
             {children}

@@ -1,54 +1,18 @@
-import { AnimatePresence, motion, useInView, useMotionTemplate, useSpring, useTransform } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion, useInView } from "motion/react"
+import { useRef, useState } from "react"
+import { FeatureTabs, Phone, useFeatures } from "../parts/Phone"
+import { Screens } from "../parts/Screens"
+import { Shield } from "../parts/Shield"
 import { PLAY_APP } from "../site"
-import { useStill } from "../still"
 import { Way } from "../Track"
 
 const SNAP = { type: "spring", bounce: 0.35, visualDuration: 0.4 } as const
-
-function Lock() {
-    const [open, setOpen] = useState(true)
-    useEffect(() => {
-        const t = setTimeout(() => setOpen(false), 1100)
-        return () => clearTimeout(t)
-    }, [])
-    return (
-        <button className="lock" onClick={() => setOpen((o) => !o)} aria-pressed={open} aria-label="Open the lock">
-            <svg viewBox="0 0 400 470" fill="none" aria-hidden="true">
-                <motion.g initial={{ y: -58 }} animate={{ y: open ? -58 : 0 }} transition={SNAP}>
-                    {[
-                        [128, "#3a9b8d"],
-                        [94, "#7fe0cd"],
-                        [60, "#3a9b8d"],
-                    ].map(([r, stroke], i) => (
-                        <motion.path
-                            key={r}
-                            d={`M${200 - +r} 330V200a${r} ${r} 0 0 1 ${+r * 2} 0V330`}
-                            stroke={stroke as string}
-                            strokeWidth="22"
-                            initial={{ pathLength: 0 }}
-                            animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.8, delay: 0.1 * i, ease: [0.6, 0, 0.15, 1] }}
-                        />
-                    ))}
-                </motion.g>
-                <rect x="36" y="222" width="328" height="236" rx="46" fill="#d5fff7" />
-                <motion.g initial={{ rotate: 90 }} animate={{ rotate: open ? 90 : 0 }} transition={SNAP}>
-                    <rect x="150" y="290" width="100" height="100" fill="#d5fff7" />
-                    <circle cx="200" cy="322" r="22" fill="#0a3531" />
-                    <path d="M200 326v48" stroke="#0a3531" strokeWidth="20" strokeLinecap="round" />
-                </motion.g>
-            </svg>
-            <i className="lock-out" data-start="down" />
-        </button>
-    )
-}
 
 function WrongSite() {
     const ref = useRef<HTMLDivElement>(null)
     const seen = useInView(ref, { once: true, amount: 0.7 })
     return (
-        <div className="panel site" ref={ref} aria-hidden="true">
+        <div className="panel glass site" ref={ref} aria-hidden="true">
             <div className="url">
                 shop
                 <motion.b initial={{ backgroundColor: "rgba(234,127,127,0)" }} animate={seen ? { backgroundColor: "rgba(234,127,127,1)", color: "#2b0b0b" } : {}} transition={{ delay: 0.5, duration: 0.3 }}>
@@ -73,7 +37,7 @@ const LOG = [
 ]
 
 const Log = () => (
-    <motion.div className="panel log" aria-hidden="true" initial="off" whileInView="on" viewport={{ once: true, amount: 0.6 }}>
+    <motion.div className="panel glass log" aria-hidden="true" initial="off" whileInView="on" viewport={{ once: true, amount: 0.6 }}>
         {LOG.map(([a, b], i) => (
             <motion.div key={a} variants={{ off: { opacity: 0, x: -36 }, on: { opacity: 1, x: 0 } }} transition={{ type: "spring", bounce: 0.15, visualDuration: 0.45, delay: 0.2 + i * 0.22 }}>
                 {a}
@@ -82,78 +46,6 @@ const Log = () => (
         ))}
     </motion.div>
 )
-
-const Mini = () => (
-    <>
-        <b />
-        <i />
-        <i />
-        <i />
-        <i />
-    </>
-)
-
-function Theme() {
-    const [v, setV] = useState(50)
-    const spring = useSpring(50, { stiffness: 420, damping: 36 })
-    const clip = useMotionTemplate`inset(0 0 0 ${spring}%)`
-    const rest = useTransform(spring, [0, 100], [100, 0])
-    const lightClip = useMotionTemplate`inset(0 ${rest}% 0 0)`
-    const left = useMotionTemplate`${spring}%`
-    return (
-        <div className="panel theme">
-            <motion.div className="ui light" style={{ clipPath: lightClip }}>
-                <Mini />
-            </motion.div>
-            <motion.div className="ui dark" style={{ clipPath: clip }}>
-                <Mini />
-            </motion.div>
-            <motion.span className="split" style={{ left }} />
-            <input
-                type="range"
-                min="0"
-                max="100"
-                value={v}
-                aria-label="Compare light and dark"
-                onChange={(e) => {
-                    setV(+e.target.value)
-                    spring.set(+e.target.value)
-                }}
-            />
-        </div>
-    )
-}
-
-const LANGS = [
-    ["en", "English"],
-    ["hi", "हिन्दी"],
-    ["bho", "भोजपुरी"],
-    ["ru", "Русский"],
-    ["ko", "한국어"],
-    ["zh", "中文"],
-]
-
-function Languages() {
-    const [at, setAt] = useState(0)
-    const ref = useRef<HTMLDivElement>(null)
-    const inView = useInView(ref, { amount: 0.5 })
-    const { still } = useStill()
-    useEffect(() => {
-        if (still || !inView) return
-        const t = setInterval(() => setAt((i) => (i + 1) % LANGS.length), 1500)
-        return () => clearInterval(t)
-    }, [still, inView])
-    return (
-        <div className="panel langs" ref={ref}>
-            {LANGS.map(([code, name], i) => (
-                <span key={code} lang={code} className={i === at ? "on" : ""}>
-                    {i === at && <motion.i layoutId="lang" transition={{ type: "spring", bounce: 0.2, visualDuration: 0.45 }} />}
-                    <b>{name}</b>
-                </span>
-            ))}
-        </div>
-    )
-}
 
 const FAQ = [
     ["Can Compilage see my passwords?", "No. Bynox doesn’t collect your data or share it with third parties."],
@@ -191,6 +83,24 @@ function Questions() {
     )
 }
 
+function Vault() {
+    const features = useFeatures()
+    return (
+        <section className="vault" data-tone="teal">
+            <h2>Your passwords stay with you</h2>
+            <div className="wrap">
+                <Way className="c-top" />
+                <Phone {...features} />
+                <Way className="c-bottom" />
+            </div>
+            <div className="side glass">
+                <FeatureTabs {...features} />
+                <p className="cap">Illustrations with sample data</p>
+            </div>
+        </section>
+    )
+}
+
 export const Bynox = () => (
     <>
         <section className="bhero" data-tone="teal">
@@ -203,8 +113,11 @@ export const Bynox = () => (
                     </a>
                 </div>
             </div>
-            <Lock />
+            <Shield />
+            <Way className="right turn" />
         </section>
+
+        <Vault />
 
         <section className="work" data-tone="bynox">
             <Way className="left" />
@@ -219,20 +132,13 @@ export const Bynox = () => (
                     <figcaption>Shows every unlock and change</figcaption>
                 </figure>
             </div>
+            <p className="cap">Illustrations with sample data</p>
             <div className="rail wide">
                 <Way className="right" />
             </div>
-            <div className="pairs flip">
-                <figure>
-                    <Theme />
-                    <figcaption>Light or dark</figcaption>
-                </figure>
-                <figure>
-                    <Languages />
-                    <figcaption>Speaks six languages</figcaption>
-                </figure>
-            </div>
-            <p className="cap">Illustrations with sample data</p>
+            <h2>Inside the app</h2>
+            <Screens />
+            <p className="cap">Real screens from Bynox</p>
             <div className="rail wide">
                 <Way className="left" />
             </div>

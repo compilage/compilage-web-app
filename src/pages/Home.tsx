@@ -1,11 +1,11 @@
 import { motion, useInView } from "motion/react"
-import { useRef } from "react"
+import { useRef, type MouseEvent } from "react"
 import { Link } from "../nav"
-import { Ecosystem } from "../parts/Ecosystem"
+import { Cards } from "../parts/Cards"
 import { Inflow } from "../parts/Inflow"
 import { Mark } from "../parts/Mark"
-import { FeatureTabs, Phone, useFeatures } from "../parts/Phone"
-import { PLAY_APP, YOUTUBE } from "../site"
+import { Projects } from "../parts/Projects"
+import { YOUTUBE } from "../site"
 import { useStill } from "../still"
 import { Way } from "../Track"
 
@@ -40,7 +40,14 @@ function Timeline() {
 }
 
 export function Home() {
-    const features = useFeatures()
+    const { reduced } = useStill()
+    // Handled here because a plain hash link would trigger the page transition.
+    const toProjects = (e: MouseEvent) => {
+        e.preventDefault()
+        const section = document.getElementById("projects")!
+        section.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+        section.querySelector("h2")!.focus({ preventScroll: true })
+    }
     return (
         <>
             <section className="hero" data-tone="light">
@@ -49,11 +56,11 @@ export function Home() {
                     <Inflow />
                 </Mark>
                 <div className="lede">
-                    <p>Compilage is an independent software maker. We make Bynox, a private password manager for Android.</p>
+                    <p>Compilage is a software design company in India. We design and build our own apps, starting with Android.</p>
                     <div className="actions">
-                        <Link className="btn main" to="/bynox">
-                            Meet Bynox
-                        </Link>
+                        <a className="btn main" href="#projects" onClick={toProjects}>
+                            See our projects
+                        </a>
                         <a className="btn" href={YOUTUBE}>
                             Watch on YouTube
                         </a>
@@ -62,31 +69,20 @@ export function Home() {
                 <Way className="right" />
             </section>
 
-            <section className="vault" data-tone="teal">
-                <h2>Your passwords stay with you</h2>
-                <div className="wrap">
-                    <Way className="c-top" />
-                    <Phone {...features} />
-                    <Way className="c-bottom" />
+            <section className="company" data-tone="company">
+                <h2>We make software you can trust with private things</h2>
+                <p>Three principles guide everything we design and build.</p>
+                <Cards />
+                <div className="actions">
+                    <Link className="btn main" to="/about">
+                        More about Compilage
+                    </Link>
                 </div>
-                <div className="side">
-                    <FeatureTabs {...features} />
-                    <div className="actions">
-                        <a className="btn main" href={PLAY_APP}>
-                            Get Bynox on Google Play
-                        </a>
-                        <Link className="btn" to="/bynox">
-                            See how it works
-                        </Link>
-                    </div>
-                    <p className="cap">Illustrations with sample data</p>
-                </div>
+                <Way className="left below" />
             </section>
 
-            <div className="rail" data-tone="light">
-                <Way className="left" />
-            </div>
-            <Ecosystem title="The Bynox ecosystem" />
+            <div className="rail" data-tone="light" />
+            <Projects />
 
             <section className="videos" data-tone="light">
                 <h2>See how we build it</h2>

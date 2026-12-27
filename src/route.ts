@@ -1,6 +1,8 @@
 // Turns waypoints into three parallel lanes with concentric bends.
 export type Point = { x: number; y: number }
-export type Lane = { d: string; at: number[]; frac: number[] }
+/** One straight or bend, and the share of the lane where it starts and ends */
+export type Piece = { d: string; from: number; to: number }
+export type Lane = { pieces: Piece[]; at: number[]; frac: number[] }
 
 type Seg = { from: Point; to: Point; offset: number }
 type Corner = Point & { r?: number }
@@ -83,14 +85,19 @@ function buildLane(plan: Plan, lane: number): Lane {
 
     const len = (i: number) => Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y)
 
-    let d = ""
+    const parts: { d: string; len: number }[] = []
+    let pen: Point = pts[0]
+    const line = (to: Point) => {
+        parts.push({ d: `M${n(pen.x)} ${n(pen.y)}L${n(to.x)} ${n(to.y)}`, len: Math.hypot(to.x - pen.x, to.y - pen.y) })
+        pen = to
+    }
     let lead = 0
     if (plan.fan) {
         const f = plan.fan[lane]
         const mid = (f.x + pts[0].x) / 2
-        d = `M${n(f.x)} ${n(f.y)}C${n(mid)} ${n(f.y)} ${n(mid)} ${n(pts[0].y)} ${n(pts[0].x)} ${n(pts[0].y)}`
         lead = Math.hypot(pts[0].x - f.x, pts[0].y - f.y)
-    } else d = `M${n(pts[0].x)} ${n(pts[0].y)}`
+        parts.push({ d: `M${n(f.x)} ${n(f.y)}C${n(mid)} ${n(f.y)} ${n(mid)} ${n(pts[0].y)} ${n(pts[0].x)} ${n(pts[0].y)}`, len: lead })
+    }
 
     for (let i = 1; i < pts.length - 1; i++) {
         const a = dir(segs[i - 1])
@@ -100,10 +107,18 @@ function buildLane(plan: Plan, lane: number): Lane {
         const off = segs[i - 1].offset || segs[i].offset
         const r = Math.max(2, Math.min(base + (clockwise ? -off : off), len(i - 1) / 2, len(i) / 2))
         const p = pts[i]
-        d += `L${n(p.x - a.x * r)} ${n(p.y - a.y * r)}A${n(r)} ${n(r)} 0 0 ${clockwise ? 1 : 0} ${n(p.x + b.x * r)} ${n(p.y + b.y * r)}`
+        line({ x: p.x - a.x * r, y: p.y - a.y * r })
+        const out = { x: p.x + b.x * r, y: p.y + b.y * r }
+        parts.push({ d: `M${n(pen.x)} ${n(pen.y)}A${n(r)} ${n(r)} 0 0 ${clockwise ? 1 : 0} ${n(out.x)} ${n(out.y)}`, len: (r * Math.PI) / 2 })
+        pen = out
     }
     const last = pts[pts.length - 1]
-    d += `L${n(last.x)} ${n(last.y)}`
+    line(last)
+    const whole = parts.reduce((sum, p) => sum + p.len, 0)
+    let gone = 0
+    const pieces = parts
+        .filter((p) => p.len > 0.5)
+        .map((p) => ({ d: p.d, from: gone / whole, to: (gone += p.len) / whole }))
 
     // Page height -> share of the lane drawn. Sideways runs get a short
     // stretch of scroll of their own so they sweep across instead of jumping.
@@ -131,7 +146,7 @@ function buildLane(plan: Plan, lane: number): Lane {
         }
         run += l
     }
-    return { d, at, frac }
+    return { pieces, at, frac }
 }
 
 export const buildRoute = (plan: Plan): Lane[] => [0, 1, 2].map((i) => buildLane(plan, i))

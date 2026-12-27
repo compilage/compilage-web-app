@@ -55,13 +55,34 @@ function Code() {
     )
 }
 
-export const Ecosystem = ({ title }: { title: string }) => (
-    <section className="eco" data-tone="light">
-        <h2>{title}</h2>
+/** A reply being written: the dots pulse in turn. */
+function Reply() {
+    const ref = useRef<HTMLDivElement>(null)
+    const inView = useInView(ref)
+    const { still } = useStill()
+    const run = inView && !still
+    return (
+        <div className="reply" ref={ref} aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+                <motion.i
+                    key={i}
+                    animate={{ y: run ? ["0%", "-55%", "0%"] : "0%" }}
+                    transition={run ? { duration: 0.7, delay: i * 0.14, repeat: Infinity, repeatDelay: 0.9, ease: "easeInOut" } : { duration: 0.2 }}
+                />
+            ))}
+        </div>
+    )
+}
+
+/** Every Compilage project, shown on Home and About. */
+export const Projects = () => (
+    <section className="eco" id="projects" data-tone="light">
+        <h2 tabIndex={-1}>Our projects</h2>
+        <h3>The Bynox ecosystem</h3>
         <Link className="stop live" to="/bynox">
             <i className="station" aria-hidden="true" />
             <div>
-                <h3>Password Manager</h3>
+                <h4>Password Manager</h4>
                 <p>Live on Google Play</p>
             </div>
             <Dots />
@@ -69,10 +90,20 @@ export const Ecosystem = ({ title }: { title: string }) => (
         <div className="stop">
             <i className="station" aria-hidden="true" />
             <div>
-                <h3>Authenticator</h3>
+                <h4>Authenticator</h4>
                 <p>Planned next</p>
             </div>
             <Code />
+        </div>
+        <h3>Som</h3>
+        <div className="stop som">
+            <i className="station" aria-hidden="true" />
+            <div>
+                <h4>Personal Assistant</h4>
+                <p>Works offline on Android</p>
+                <span className="tag">Work in progress</span>
+            </div>
+            <Reply />
         </div>
     </section>
 )

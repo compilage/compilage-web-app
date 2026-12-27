@@ -19,13 +19,13 @@ export function Inflow() {
     const inView = useInView(ref)
     const { still } = useStill()
     const time = useRef(20)
+    const size = useRef({ w: 0, h: 0, narrow: false })
 
     const draw = () => {
         const cv = ref.current
         const g = cv?.getContext("2d")
         if (!cv || !g) return
-        const w = cv.clientWidth
-        const h = cv.clientHeight
+        const { w, h, narrow } = size.current
         const dpr = Math.min(devicePixelRatio || 1, 2)
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
             cv.width = Math.round(w * dpr)
@@ -36,7 +36,7 @@ export function Inflow() {
         const mark = w / 2
         const cx = w / 2 + mark * (266 / 464 - 0.5)
         const cy = h / 2
-        const spread = innerWidth <= 900 ? 0.4 : 1
+        const spread = narrow ? 0.4 : 1
         const r = mark * (236 / 464)
         for (let i = 0; i < DOTS.length; i++) {
             const p = DOTS[i]
@@ -58,8 +58,14 @@ export function Inflow() {
         draw()
     })
     useEffect(() => {
-        draw()
-    }, [still])
+        const cv = ref.current!
+        const ro = new ResizeObserver(() => {
+            size.current = { w: cv.clientWidth, h: cv.clientHeight, narrow: innerWidth <= 900 }
+            draw()
+        })
+        ro.observe(cv)
+        return () => ro.disconnect()
+    }, [])
 
     return <canvas className="inflow" ref={ref} aria-hidden="true" />
 }
