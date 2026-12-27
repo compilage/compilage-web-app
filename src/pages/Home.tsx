@@ -77,6 +77,9 @@ export function Home() {
                     <Link className="btn main" to="/about">
                         More about Compilage
                     </Link>
+                    <Link className="btn" to="/start">
+                        Start a project
+                    </Link>
                 </div>
                 <Way className="left below" />
             </section>

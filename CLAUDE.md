@@ -11,8 +11,8 @@ Marketing site for Compilage, a software design company in India, and its projec
 
 ## Design decisions
 
-- **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links).
-- **Four pages:** Home, Bynox, About, Contact. Each has its own HTML entry with its title and description; navigation between them is client-side (`src/nav.tsx`, `src/App.tsx`).
+- **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links, the save button).
+- **Five pages:** Home, Bynox, About, Contact, Start (`/start`, the project query form). Each has its own HTML entry with its title and description; navigation between them is client-side (`src/nav.tsx`, `src/App.tsx`).
 - **Call Compilage a company**, never an "independent software maker". Call the work "our projects", not "what we make".
 - **Home is about the company.** Bynox features belong on the Bynox page.
 - **Colour:** violet and blue, with teal reserved for Bynox. Light and dark themes; the site follows the device until the visitor uses the header button.
@@ -20,6 +20,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.
 - **On the Bynox page the track stops at Password Manager.** Only a dotted line reaches Authenticator, because it is planned, not released.
 - The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" uses the owner's real screenshots, uncropped, in the order Dashboard, Language, Autofill, Theme. Ask before adding others.
+- **Project queries are saved in the visitor's browser only** (`src/enquiries.ts`) until Supabase is connected. Until then the page must say so and offer email, or queries are lost.
 
 ## Motion rules
 
@@ -33,13 +34,13 @@ Marketing site for Compilage, a software design company in India, and its projec
 - On SVG elements, set the rotation centre with `originX` / `originY`. Motion ignores `transformOrigin` there.
 - Do not use `whileInView` on an element that starts fully hidden by `clip-path`; it never counts as in view. Observe its parent.
 - Colours that change with the theme must be CSS variables, with a value in both `:root` and `:root[data-theme="dark"]`.
-- The script in the head of each HTML file sets the theme before first paint. Keep all four copies the same, and keep its bar colours in step with `BAR` in `src/theme.tsx`.
+- The script in the head of each HTML file sets the theme before first paint. Keep all five copies the same, and keep its bar colours in step with `BAR` in `src/theme.tsx`.
 - The track is drawn in short pieces (`Stroke` in `src/Track.tsx`) so scrolling repaints little. Do not merge them into one path, and do not read page sizes inside scroll handlers.
 - Analytics scripts (`/_vercel/...`) return 404 locally. That is expected.
 
 ## Checking changes
 
-There is no test suite in the repository. Run `npm run build` (it type-checks), then look at all four pages at desktop and phone widths, in both themes, and with reduced motion. So far the site has only been tested in Chrome.
+There is no test suite in the repository. Run `npm run build` (it type-checks), then look at all five pages at desktop and phone widths, in both themes, and with reduced motion. So far the site has only been tested in Chrome.
 
 ## Local notes
 

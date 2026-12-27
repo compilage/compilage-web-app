@@ -14,6 +14,7 @@
     --green: #11695e;
     --green-soft: #bfe4dc;
     --live: #7fe0cd;
+    --error: #b3261e;
     --arc: #4a34a8;
     --lane-light-0: #8a6cf0;
     --lane-light-1: #4c93f2;
@@ -55,6 +56,7 @@
     --green: #7fe0cd;
     --green-soft: #1f4c49;
     --live: #1f8a7a;
+    --error: #ff9d95;
     --arc: #6248d6;
     --lane-bynox-0: #3a9b8d;
     --lane-bynox-1: #7fe0cd;
@@ -490,6 +492,14 @@ footer a:hover {
 .way.turn {
     display: none;
     bottom: 40px;
+}
+.company .btn:not(.main) {
+    border-color: #fff;
+    background: transparent;
+    color: #fff;
+}
+.company .btn:not(.main):hover {
+    background: rgba(255, 255, 255, 0.16);
 }
 .company .btn.main {
     border-color: #fff;
@@ -1212,6 +1222,150 @@ figcaption {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+/* Start a project */
+.start h1:focus {
+    outline: none;
+}
+.chero.start > form {
+    margin-inline: 0 !important;
+}
+.start .steps,
+.chero.start > .steps {
+    margin-inline: 0 !important;
+    padding-inline: var(--pad);
+}
+.start .rail {
+    margin: 0;
+}
+.kinds {
+    margin: 0 var(--pad);
+    padding: 0;
+    border: 0;
+}
+.kinds legend,
+.step label {
+    padding: 0;
+    font: 600 clamp(25px, 2.7vw, 38px) / 1.12 var(--display);
+    letter-spacing: -0.015em;
+}
+.kinds > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 26px;
+}
+.kinds label {
+    position: relative;
+    display: grid;
+    gap: 22px;
+    padding: 34px 30px 28px;
+    border-radius: 28px;
+    background: var(--wash);
+    color: var(--violet);
+    cursor: pointer;
+}
+.kinds label:hover {
+    background: var(--line);
+}
+.kinds label:has(:focus-visible) {
+    outline: 3px solid var(--violet);
+    outline-offset: 4px;
+}
+.kinds input {
+    position: absolute;
+    opacity: 0;
+}
+.kinds label > i {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: var(--violet);
+}
+.kinds label:has(:checked) {
+    color: var(--on-violet);
+}
+.kinds svg {
+    position: relative;
+    width: clamp(76px, 9vw, 128px);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.kinds span {
+    position: relative;
+    font: 600 clamp(20px, 2vw, 28px) / 1.2 var(--display);
+}
+.step {
+    position: relative;
+    padding-block: 28px;
+}
+.step > .station {
+    top: 48px;
+}
+.step label {
+    display: block;
+}
+.step label + p {
+    margin-top: 8px;
+}
+.step input,
+.step textarea {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px 18px;
+    border: 2px solid var(--soft);
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 19px;
+    resize: vertical;
+}
+.step :is(input, textarea):focus {
+    outline: 3px solid var(--lilac);
+    outline-offset: 1px;
+    border-color: var(--violet);
+}
+.step [aria-invalid="true"] {
+    border-color: var(--error);
+}
+.step .actions {
+    margin-top: 0;
+}
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+.problem {
+    margin-top: 10px;
+    color: var(--error);
+    font-weight: 600;
+}
+.btn:disabled {
+    opacity: 0.6;
+}
+.saved {
+    margin-block: 0;
+}
+.saved > div {
+    padding: 20px 0;
+    border-bottom: 2px solid var(--line);
+}
+.saved dt {
+    color: var(--soft);
+    font-size: 17px;
+}
+.saved dd {
+    margin: 4px 0 0;
+    font-size: 22px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .direct {
     padding: var(--gap) var(--pad) 0;
 }
@@ -1446,6 +1600,34 @@ figcaption {
     }
     .direct {
         padding-left: 20px;
+    }
+    .kinds {
+        margin-left: 20px;
+    }
+    .kinds > div {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .kinds label {
+        grid-template-columns: 72px 1fr;
+        align-items: center;
+        padding: 18px 22px;
+        border-radius: 22px;
+    }
+    .kinds label > i {
+        border-radius: 22px;
+    }
+    .kinds svg {
+        width: 64px;
+    }
+    .start .steps {
+        padding-right: 20px;
+    }
+    .step > .station {
+        top: 42px;
+    }
+    .two {
+        grid-template-columns: 1fr;
     }
     .places h2,
     .places .topics {

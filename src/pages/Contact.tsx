@@ -1,5 +1,6 @@
-import { AnimatePresence, motion } from "motion/react"
-import { useEffect, useState } from "react"
+import { motion } from "motion/react"
+import { Link } from "../nav"
+import { Copy } from "../parts/Copy"
 import { EMAIL, GITHUB, mailto, PLAY_DEV, YOUTUBE } from "../site"
 import { Way } from "../Track"
 
@@ -22,39 +23,26 @@ const Arrow = () => (
     </motion.svg>
 )
 
-const Row = ({ href, name }: { href: string; name: string }) => (
-    <motion.a href={href} initial="rest" animate="rest" whileHover="over" whileFocus="over">
-        <motion.span variants={{ rest: { x: 0 }, over: { x: 14 } }} transition={SLIDE}>
-            {name}
-        </motion.span>
-        <Arrow />
-    </motion.a>
-)
+const PageLink = motion.create(Link)
 
-function Copy() {
-    const [state, setState] = useState<"idle" | "done" | "failed">("idle")
-    useEffect(() => {
-        if (state === "idle") return
-        const t = setTimeout(() => setState("idle"), 2200)
-        return () => clearTimeout(t)
-    }, [state])
-    const label = { idle: "Copy email", done: "Copied", failed: "Select the address to copy" }[state]
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(EMAIL)
-            setState("done")
-        } catch {
-            setState("failed")
-        }
-    }
-    return (
-        <button className="btn main copy" onClick={copy} aria-live="polite">
-            <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span key={state} initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -22, opacity: 0 }} transition={SLIDE}>
-                    {label}
-                </motion.span>
-            </AnimatePresence>
-        </button>
+const Row = ({ href, name }: { href: string; name: string }) => {
+    const inside = (
+        <>
+            <motion.span variants={{ rest: { x: 0 }, over: { x: 14 } }} transition={SLIDE}>
+                {name}
+            </motion.span>
+            <Arrow />
+        </>
+    )
+    const hover = { initial: "rest", animate: "rest", whileHover: "over", whileFocus: "over" }
+    return href.startsWith("/") ? (
+        <PageLink to={href} {...hover}>
+            {inside}
+        </PageLink>
+    ) : (
+        <motion.a href={href} {...hover}>
+            {inside}
+        </motion.a>
     )
 }
 
@@ -62,12 +50,13 @@ export const Contact = () => (
     <>
         <section className="chero" data-tone="light">
             <h1>How can we help?</h1>
-            <p>Pick a topic and your email app opens, ready to write.</p>
+            <p>Start a project here, or pick a topic and your email app opens, ready to write.</p>
             <div className="rail">
                 <i className="way enter" data-start="right" aria-hidden="true" />
                 <Way className="right" />
             </div>
             <div className="topics">
+                <Row name="Build a website or app" href="/start" />
                 {TOPICS.map(([name, subject]) => (
                     <Row key={name} name={name} href={mailto(subject)} />
                 ))}
@@ -77,7 +66,7 @@ export const Contact = () => (
             <h2>Or write to us directly</h2>
             <div>
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                <Copy />
+                <Copy className="main" text={EMAIL} label="Copy email" failed="Select the address to copy" />
             </div>
         </section>
         <section className="places" data-tone="light">

@@ -11,8 +11,9 @@ npm run preview   # serve dist/
 
 | File | What it holds |
 |---|---|
-| `src/pages/` | The four pages and their text |
+| `src/pages/` | The five pages and their text |
 | `src/site.ts` | Email, YouTube, GitHub and Google Play links |
+| `src/enquiries.ts` | Saves project queries, for now in the visitor's browser |
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
 | `src/Track.tsx`, `src/route.ts` | The three lanes that follow the page |
 | `src/parts/` | Logo, principles, Bynox shield, phone scenes, app screenshots, project list |
