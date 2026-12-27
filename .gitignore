@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 setup-log.txt
 SUPABASE_SETUP.md
+docs-local/
