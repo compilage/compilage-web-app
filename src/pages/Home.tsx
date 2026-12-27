@@ -1,6 +1,6 @@
 import { motion, useInView } from "motion/react"
-import { useRef, type MouseEvent } from "react"
-import { Link } from "../nav"
+import { useRef } from "react"
+import { jump, Link } from "../nav"
 import { Cards } from "../parts/Cards"
 import { Inflow } from "../parts/Inflow"
 import { Mark } from "../parts/Mark"
@@ -41,13 +41,6 @@ function Timeline() {
 
 export function Home() {
     const { reduced } = useStill()
-    // Handled here because a plain hash link would trigger the page transition.
-    const toProjects = (e: MouseEvent) => {
-        e.preventDefault()
-        const section = document.getElementById("projects")!
-        section.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
-        section.querySelector("h2")!.focus({ preventScroll: true })
-    }
     return (
         <>
             <section className="hero" data-tone="light">
@@ -58,7 +51,7 @@ export function Home() {
                 <div className="lede">
                     <p>Compilage is a software design company in India. We design and build our own apps, starting with Android.</p>
                     <div className="actions">
-                        <a className="btn main" href="#projects" onClick={toProjects}>
+                        <a className="btn main" href="#projects" onClick={jump("projects", reduced)}>
                             See our projects
                         </a>
                         <a className="btn" href={YOUTUBE}>

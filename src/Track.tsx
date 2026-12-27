@@ -68,13 +68,16 @@ function measure(root: HTMLElement): Geometry | null {
 function Stroke({ piece, lane, stroke }: { piece: Piece; lane: MotionValue<number>; stroke: string }) {
     const range = useRef(piece)
     range.current = piece
-    const pathLength = useTransform(() => {
+    const drawnShare = useTransform(() => {
         const { from, to } = range.current
         return Math.min(1, Math.max(0, (lane.get() - from) / (to - from)))
     })
     // A round cap would show as a dot on a piece that has not started.
-    const opacity = useTransform(pathLength, (v) => (v > 0 ? 1 : 0))
-    return <motion.path d={piece.d} stroke={stroke} style={{ pathLength, opacity }} />
+    const opacity = useTransform(drawnShare, (v) => (v > 0 ? 1 : 0))
+    // Set by hand: Motion's own pathLength starts the next dash exactly at the end of the
+    // piece, where its round cap shows as a stray dot. The long gap keeps it out of sight.
+    const strokeDasharray = useTransform(drawnShare, (v) => `${v} 2`)
+    return <motion.path d={piece.d} pathLength={1} stroke={stroke} style={{ strokeDasharray, opacity }} />
 }
 
 export function Track({ children }: { children: ReactNode }) {

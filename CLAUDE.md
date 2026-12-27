@@ -14,7 +14,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links, the save button).
 - **Five pages:** Home, Bynox, About, Contact, Start (`/start`, the project query form). Each has its own HTML entry with its title and description; navigation between them is client-side (`src/nav.tsx`, `src/App.tsx`).
 - **Call Compilage a company**, never an "independent software maker". Call the work "our projects", not "what we make".
-- **Home is about the company.** Bynox features belong on the Bynox page.
+- **Home is about the company.** "Our projects" lists exactly two projects, Bynox Ecosystem and Som, each with a short detail. Password Manager and Authenticator are sub-projects of Bynox: named on Home, detailed on the Bynox page.
 - **Colour:** violet and blue, with teal reserved for Bynox. Light and dark themes; the site follows the device until the visitor uses the header button.
 - **Glass:** only the header, the company section on Home and the Bynox page. Everything else stays solid. Use the `.glass` class, which has no live blur. Only the header and the Bynox shield use `backdrop-filter`; the cards on Home paint their frost and streak (`src/parts/Cards.tsx`), because live blur and inset shadows there dropped frames.
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.

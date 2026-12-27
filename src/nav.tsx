@@ -17,3 +17,11 @@ export function Link({ to, onClick, ...rest }: Props) {
     }
     return <a href={to} onClick={click} {...rest} />
 }
+
+/** For links to a section of the same page. A plain hash link would trigger the page transition. */
+export const jump = (id: string, reduced: boolean) => (e: MouseEvent) => {
+    e.preventDefault()
+    const section = document.getElementById(id)!
+    section.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+    section.querySelector<HTMLElement>("[tabindex]")!.focus({ preventScroll: true })
+}

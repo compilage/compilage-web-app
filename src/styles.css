@@ -554,9 +554,16 @@ footer a:hover {
     column-gap: clamp(56px, 8vw, 130px);
     padding: calc(var(--gap) + 40px) var(--pad) calc(var(--gap) + 40px) calc(var(--gut) + 64px);
 }
-.vault h2 {
+.vault .head {
     grid-area: head;
     padding-top: 12px;
+}
+.vault .head .actions {
+    margin-top: 24px;
+}
+.vault .head p {
+    margin-top: 16px;
+    font-size: 20px;
 }
 .vault .wrap {
     grid-area: phone;
@@ -763,17 +770,15 @@ footer a:hover {
 .road h2 {
     margin-bottom: 40px;
 }
-.eco {
+.eco,
+.todo {
     scroll-margin-top: 104px;
 }
-.eco h2:focus {
+.vault {
+    scroll-margin-top: 40px;
+}
+[tabindex="-1"]:focus {
     outline: none;
-}
-.eco > h3 {
-    color: var(--violet);
-}
-.stop + h3 {
-    margin-top: 48px;
 }
 .stop {
     position: relative;
@@ -784,17 +789,11 @@ footer a:hover {
     min-height: 200px;
     text-decoration: none;
 }
-.stop h3,
-.stop h4 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+.stop h3 {
     font-size: clamp(28px, 3.6vw, 54px);
     transition: color 0.2s;
 }
-a.stop:hover h4 {
+a.stop:hover h3 {
     color: var(--violet);
     text-decoration: underline;
     text-decoration-thickness: 3px;
@@ -804,9 +803,44 @@ a.stop:hover h4 {
     margin-top: 6px;
     font-size: 20px;
 }
-.stop.live p {
+.road .live p {
     color: var(--green);
     font-weight: 600;
+}
+.eco .stop {
+    min-height: 250px;
+}
+.apps {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    font: 600 clamp(20px, 1.8vw, 25px) / 1.3 var(--display);
+}
+.apps li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+}
+.apps span {
+    font: 400 17px "Funnel Sans Variable", system-ui, sans-serif;
+    color: var(--soft);
+}
+.apps li:first-child span {
+    color: var(--green);
+    font-weight: 600;
+}
+.road ul {
+    display: grid;
+    gap: 6px;
+    margin: 18px 0 0;
+    padding-left: 1.1em;
+    font-size: 19px;
+}
+.road li::marker {
+    color: var(--green);
 }
 .station {
     position: absolute !important;
@@ -968,6 +1002,31 @@ a.stop:hover h4 {
     font-size: clamp(19px, 1.7vw, 24px);
     max-width: 32ch;
 }
+.pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.pair a {
+    display: block;
+    padding: 16px 24px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 22px;
+    background: var(--glass);
+    font: 600 21px/1.3 var(--display);
+    text-decoration: none;
+}
+.pair a:hover {
+    border-color: var(--mint);
+}
+.pair span {
+    display: block;
+    font: 400 17px "Funnel Sans Variable", system-ui, sans-serif;
+    color: var(--mint);
+}
 .shield {
     position: relative;
     justify-self: center;
@@ -1101,13 +1160,20 @@ figcaption {
     border-style: dashed;
     border-color: var(--soft);
 }
-.todo::before {
+.road .stop {
+    align-items: start;
+    padding-block: 30px;
+}
+.road .station {
+    top: 60px;
+}
+.road .live::after {
     content: "";
     position: absolute;
     z-index: 0;
     left: calc(var(--gut) - var(--pad));
-    top: -60px;
-    height: 120px;
+    top: 60px;
+    bottom: -60px;
     border-left: 5px dotted var(--soft);
     transform: translateX(-50%);
 }
@@ -1449,7 +1515,7 @@ figcaption {
         display: block;
         padding: 72px var(--pad) 72px 20px;
     }
-    .vault h2 {
+    .vault .head {
         padding: 0;
     }
     .vault .wrap {
@@ -1495,8 +1561,12 @@ figcaption {
         border-width: 4px;
         top: 40px;
     }
-    .todo::before {
-        top: -90px;
+    .road .station {
+        top: 48px;
+    }
+    .road .live::after {
+        top: 48px;
+        bottom: -48px;
     }
     .row:nth-child(2) .clip {
         left: 4%;

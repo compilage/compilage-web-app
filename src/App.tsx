@@ -14,7 +14,7 @@ import { Start } from "./pages/Start"
 
 const PAGES: Record<string, { title: string; view: ComponentType }> = {
     "/": { title: "Compilage", view: Home },
-    "/bynox": { title: "Bynox Password Manager", view: Bynox },
+    "/bynox": { title: "Bynox Ecosystem", view: Bynox },
     "/about": { title: "About Compilage", view: About },
     "/contact": { title: "Contact Compilage", view: Contact },
     "/start": { title: "Start a project with Compilage", view: Start },

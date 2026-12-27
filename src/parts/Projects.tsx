@@ -21,7 +21,8 @@ function Dots() {
     )
 }
 
-function Code() {
+/** A sample sign-in code with its countdown. */
+export function Code() {
     const ref = useRef<HTMLDivElement>(null)
     const inView = useInView(ref)
     const { still } = useStill()
@@ -78,29 +79,27 @@ function Reply() {
 export const Projects = () => (
     <section className="eco" id="projects" data-tone="light">
         <h2 tabIndex={-1}>Our projects</h2>
-        <h3>The Bynox ecosystem</h3>
         <Link className="stop live" to="/bynox">
             <i className="station" aria-hidden="true" />
             <div>
-                <h4>Password Manager</h4>
-                <p>Live on Google Play</p>
+                <h3>Bynox Ecosystem</h3>
+                <p>Security apps for Android, built on one security base.</p>
+                <ul className="apps">
+                    <li>
+                        Password Manager <span>Live on Google Play</span>
+                    </li>
+                    <li>
+                        Authenticator <span>Planned next</span>
+                    </li>
+                </ul>
             </div>
             <Dots />
         </Link>
-        <div className="stop">
-            <i className="station" aria-hidden="true" />
-            <div>
-                <h4>Authenticator</h4>
-                <p>Planned next</p>
-            </div>
-            <Code />
-        </div>
-        <h3>Som</h3>
         <div className="stop som">
             <i className="station" aria-hidden="true" />
             <div>
-                <h4>Personal Assistant</h4>
-                <p>Works offline on Android</p>
+                <h3>Som</h3>
+                <p>A personal assistant for Android that works offline.</p>
                 <span className="tag">Work in progress</span>
             </div>
             <Reply />

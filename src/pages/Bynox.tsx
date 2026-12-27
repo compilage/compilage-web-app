@@ -1,9 +1,12 @@
 import { AnimatePresence, motion, useInView } from "motion/react"
 import { useRef, useState } from "react"
+import { jump } from "../nav"
 import { FeatureTabs, Phone, useFeatures } from "../parts/Phone"
+import { Code } from "../parts/Projects"
 import { Screens } from "../parts/Screens"
 import { Shield } from "../parts/Shield"
 import { PLAY_APP } from "../site"
+import { useStill } from "../still"
 import { Way } from "../Track"
 
 const SNAP = { type: "spring", bounce: 0.35, visualDuration: 0.4 } as const
@@ -86,8 +89,16 @@ function Questions() {
 function Vault() {
     const features = useFeatures()
     return (
-        <section className="vault" data-tone="teal">
-            <h2>Your passwords stay with you</h2>
+        <section className="vault" id="password-manager" data-tone="teal">
+            <div className="head">
+                <h2 tabIndex={-1}>Password Manager</h2>
+                <p>Your passwords stay with you. Cards and notes too, all encrypted on your Android phone.</p>
+                <div className="actions">
+                    <a className="btn main" href={PLAY_APP}>
+                        Get it on Google Play
+                    </a>
+                </div>
+            </div>
             <div className="wrap">
                 <Way className="c-top" />
                 <Phone {...features} />
@@ -101,69 +112,94 @@ function Vault() {
     )
 }
 
-export const Bynox = () => (
-    <>
-        <section className="bhero" data-tone="teal">
-            <div>
-                <h1>Bynox Password Manager</h1>
-                <p>Passwords, cards and notes, encrypted on your Android phone.</p>
-                <div className="actions">
-                    <a className="btn main" href={PLAY_APP}>
-                        Get it on Google Play
-                    </a>
+export function Bynox() {
+    const { reduced } = useStill()
+    return (
+        <>
+            <section className="bhero" data-tone="teal">
+                <div>
+                    <h1>Bynox Ecosystem</h1>
+                    <p>Security apps for Android, built on one security base.</p>
+                    <ul className="pair">
+                        <li>
+                            <a href="#password-manager" onClick={jump("password-manager", reduced)}>
+                                Password Manager <span>Live on Google Play</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#authenticator" onClick={jump("authenticator", reduced)}>
+                                Authenticator <span>Planned next</span>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-            <Shield />
-            <Way className="right turn" />
-        </section>
+                <Shield />
+                <Way className="right turn" />
+            </section>
 
-        <Vault />
+            <Vault />
 
-        <section className="work" data-tone="bynox">
-            <Way className="left" />
-            <h2>See it at work</h2>
-            <div className="pairs">
-                <figure>
-                    <WrongSite />
-                    <figcaption>Warns you about the wrong site</figcaption>
-                </figure>
-                <figure>
-                    <Log />
-                    <figcaption>Shows every unlock and change</figcaption>
-                </figure>
-            </div>
-            <p className="cap">Illustrations with sample data</p>
-            <div className="rail wide">
-                <Way className="right" />
-            </div>
-            <h2>Inside the app</h2>
-            <Screens />
-            <p className="cap">Real screens from Bynox</p>
-            <div className="rail wide">
+            <section className="work" data-tone="bynox">
                 <Way className="left" />
-            </div>
-            <div className="road">
-                <h2>What comes next</h2>
-                <div className="stop live">
-                    <i className="station" data-stop="" aria-hidden="true" />
-                    <div>
-                        <h3>Password Manager</h3>
-                        <p>Live on Google Play</p>
+                <h2>See it at work</h2>
+                <div className="pairs">
+                    <figure>
+                        <WrongSite />
+                        <figcaption>Warns you about the wrong site</figcaption>
+                    </figure>
+                    <figure>
+                        <Log />
+                        <figcaption>Shows every unlock and change</figcaption>
+                    </figure>
+                </div>
+                <p className="cap">Illustrations with sample data</p>
+                <div className="rail wide">
+                    <Way className="right" />
+                </div>
+                <h2>Inside the app</h2>
+                <Screens />
+                <p className="cap">Real screens from Bynox</p>
+                <div className="rail wide">
+                    <Way className="left" />
+                </div>
+                <div className="road">
+                    <h2>Two apps, one security base</h2>
+                    <div className="stop live">
+                        <i className="station" data-stop="" aria-hidden="true" />
+                        <div>
+                            <h3>Password Manager</h3>
+                            <p>Live on Google Play</p>
+                            <ul>
+                                <li>Keeps passwords, cards and notes encrypted on your phone</li>
+                                <li>Unlocks with your master password, a PIN or your fingerprint</li>
+                                <li>Free to install, with premium features as one-time purchases</li>
+                            </ul>
+                            <div className="actions">
+                                <a className="btn main" href={PLAY_APP}>
+                                    Get it on Google Play
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="stop todo" id="authenticator">
+                        <i className="station" aria-hidden="true" />
+                        <div>
+                            <h3 tabIndex={-1}>Authenticator</h3>
+                            <p>Planned next</p>
+                            <ul>
+                                <li>Built on the same security base as Password Manager</li>
+                                <li>Not released yet</li>
+                            </ul>
+                        </div>
+                        <Code />
                     </div>
                 </div>
-                <div className="stop todo">
-                    <i className="station" aria-hidden="true" />
-                    <div>
-                        <h3>Authenticator</h3>
-                        <p>Planned, built on the same security base</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section className="ask" data-tone="light">
-            <h2>Quick answers</h2>
-            <Questions />
-        </section>
-    </>
-)
+            <section className="ask" data-tone="light">
+                <h2>Quick answers</h2>
+                <Questions />
+            </section>
+        </>
+    )
+}
