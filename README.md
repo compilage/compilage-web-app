@@ -11,7 +11,7 @@ npm run preview   # serve dist/
 
 | File | What it holds |
 |---|---|
-| `src/pages/` | The five pages and their text |
+| `src/pages/` | The seven pages and their text |
 | `src/site.ts` | Email, YouTube, GitHub and Google Play links |
 | `src/enquiries.ts` | Sends project queries to Supabase |
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
@@ -25,6 +25,12 @@ npm run preview   # serve dist/
 The form at `/start` adds a row to the Supabase table `enquiries` (`kind`, `name`, `email`, `message`).
 Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local` and in Vercel, then rebuild.
 Without them, or if Supabase is unreachable, the form offers email instead.
+
+## Privacy policy and terms
+
+The text is in `src/pages/Privacy.tsx` and `src/pages/Terms.tsx`. Update it, and the date in it, whenever the
+website or a Bynox app changes what it collects or which companies handle the data.
+Project queries must be deleted by hand in Supabase within 12 months, as the policy promises.
 
 ## Dark mode
 

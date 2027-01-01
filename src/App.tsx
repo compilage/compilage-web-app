@@ -11,6 +11,8 @@ import { Bynox } from "./pages/Bynox"
 import { About } from "./pages/About"
 import { Contact } from "./pages/Contact"
 import { Start } from "./pages/Start"
+import { Privacy } from "./pages/Privacy"
+import { Terms } from "./pages/Terms"
 
 const PAGES: Record<string, { title: string; view: ComponentType }> = {
     "/": { title: "Compilage", view: Home },
@@ -18,6 +20,8 @@ const PAGES: Record<string, { title: string; view: ComponentType }> = {
     "/about": { title: "About Compilage", view: About },
     "/contact": { title: "Contact Compilage", view: Contact },
     "/start": { title: "Start a project with Compilage", view: Start },
+    "/privacy": { title: "Privacy policy | Compilage", view: Privacy },
+    "/terms": { title: "Terms and conditions | Compilage", view: Terms },
 }
 const NAV = [
     ["/bynox", "Bynox"],
@@ -64,6 +68,8 @@ const Footer = () => (
             </Link>
         ))}
         <Link to="/start">Start a project</Link>
+        <Link to="/privacy">Privacy</Link>
+        <Link to="/terms">Terms</Link>
         <a href={YOUTUBE}>YouTube</a>
         <a href={GITHUB}>GitHub</a>
     </footer>

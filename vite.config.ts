@@ -8,7 +8,7 @@ export default defineConfig({
     preview: { allowedHosts: [".trycloudflare.com"] },
     build: {
         rollupOptions: {
-            input: ["index.html", "bynox.html", "about.html", "contact.html", "start.html"],
+            input: ["index.html", "bynox.html", "about.html", "contact.html", "start.html", "privacy.html", "terms.html"],
         },
     },
 })

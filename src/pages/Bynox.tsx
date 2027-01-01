@@ -51,7 +51,7 @@ const Log = () => (
 )
 
 const FAQ = [
-    ["Can Compilage see my passwords?", "No. Bynox doesn’t collect your data or share it with third parties."],
+    ["Can Compilage see my passwords?", "No. Your vault stays on your phone and is never sent to us. The app does send crash reports, which our privacy policy describes."],
     ["Is it free?", "It’s free to install. Premium features are available as one-time purchases."],
     ["How do I unlock it?", "With your master password, a PIN or your fingerprint. Sensitive actions ask for your master password."],
     ["What if I change my phone?", "Make an encrypted backup, then restore it on your new Android phone."],

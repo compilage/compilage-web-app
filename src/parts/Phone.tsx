@@ -132,7 +132,7 @@ const Restore = () => (
 )
 
 const FEATURES = [
-    { title: "We collect no data", text: "Bynox doesn’t collect your data or share it with third parties.", scene: Vault },
+    { title: "No cloud, no account", text: "Your vault stays on your phone. We never receive it.", scene: Vault },
     { title: "Only you can open it", text: "Unlock with your master password, a PIN or your fingerprint.", scene: Unlock },
     { title: "See what to fix first", text: "Weak and reused passwords, listed in order.", scene: Score },
     { title: "New phone, same vault", text: "Make an encrypted backup, then restore it on your new Android phone.", scene: Restore },

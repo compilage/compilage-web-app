@@ -145,6 +145,14 @@ function Form({ value, onChange, onSent }: { value: Enquiry; onChange: (e: Enqui
                             <Problem id="email-problem" text={errors.email} />
                         </div>
                     </div>
+                    {/* A new tab, because leaving this page would clear the form */}
+                    <p className="consent">
+                        We use these details only to reply and to discuss your project. Read our{" "}
+                        <a href="/privacy" target="_blank">
+                            privacy policy (opens in a new tab)
+                        </a>
+                        .
+                    </p>
                 </Step>
                 <Step last>
                     <button className="btn main" aria-disabled={busy}>

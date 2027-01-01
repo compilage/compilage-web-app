@@ -1401,6 +1401,40 @@ figcaption {
 .step .actions {
     margin-top: 18px;
 }
+.consent {
+    margin-top: 24px;
+}
+.consent a,
+.legal .step p a,
+.legal li a {
+    color: var(--violet);
+    text-underline-offset: 3px;
+}
+/* Privacy policy and terms */
+.legal h2 {
+    font-size: clamp(25px, 2.7vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+}
+.legal h3 {
+    margin-top: 32px;
+    font-size: clamp(20px, 1.6vw, 23px);
+}
+.legal .step p,
+.legal ul {
+    max-width: 66ch;
+    margin: 14px 0 0;
+    color: var(--soft);
+}
+.legal h3 + p {
+    margin-top: 8px;
+}
+.legal ul {
+    display: grid;
+    gap: 6px;
+    padding-left: 1.1em;
+}
 .two {
     display: grid;
     grid-template-columns: 1fr 1fr;
