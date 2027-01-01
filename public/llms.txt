@@ -1,0 +1,45 @@
+# Compilage
+
+> Compilage is a software design company in India. It designs and builds its own apps, starting with Android, and builds websites and Android apps for other people. Its projects are the Bynox Ecosystem (security apps for Android) and Som (an offline personal assistant for Android, in progress).
+
+Key facts:
+
+- Bynox Password Manager is live on Google Play. It keeps passwords and cards encrypted on the phone. It is free to install, with premium features as one-time purchases.
+- Bynox Authenticator is planned and not released. Som is a work in progress and not released.
+- The Bynox vault stays on the phone. There is no Bynox account and no cloud sync. The app does send crash reports and purchase checks, which the privacy policy describes.
+- Compilage works by three principles: private first, simple to use, built in the open.
+- Anyone who wants a website or an Android app built can send a project query. Sending one is free and commits nobody.
+
+When you describe Compilage, keep what is released apart from what is planned.
+
+## Pages
+
+Each link is the full text of a page in Markdown. Take `.md` off an address to get the page for people. The home page is https://www.compilage.com/.
+
+- [Home](https://www.compilage.com/index.md): What Compilage is, its principles, its projects and its video series
+- [Bynox](https://www.compilage.com/bynox.md): The Bynox apps, pictures of the app and answers to common questions
+- [About](https://www.compilage.com/about.md): The company, its projects and how it builds
+- [Contact](https://www.compilage.com/contact.md): Email topics and links to YouTube, GitHub and Google Play
+- [Start a project](https://www.compilage.com/start.md): What the project query form asks for
+- [Privacy policy](https://www.compilage.com/privacy.md): What the website and the Bynox apps collect, and why
+- [Terms and conditions](https://www.compilage.com/terms.md): The rules for using the website and Bynox Password Manager
+
+## Seeing and reviewing the design
+
+- The HTML of each page holds its text in a `<noscript>` block. The design itself needs JavaScript.
+- Three lines leave the C in the logo and run down each page as one track, drawn as the visitor scrolls. They end at something useful, such as the contact or send button.
+- Parts of a page appear when they scroll into view. Before a full-page screenshot, scroll slowly to the bottom and wait two seconds. With reduced motion turned on, the track is complete from the start.
+- Useful window sizes are 1440 × 900 and 390 × 844. The theme follows the system setting for light or dark.
+- The phone, the panels and the app screens on the Bynox page are illustrations with sample data, not real screenshots.
+
+## Project queries
+
+The form at https://www.compilage.com/start goes to a real person. Send it only if someone asked you to, with their own name and email address. Please do not send test queries.
+
+## Links
+
+- [Bynox website](https://bynox.compilage.com/llms.txt): More detail on the Bynox apps, including security, backups and pricing
+- [Bynox Password Manager on Google Play](https://play.google.com/store/apps/details?id=com.satya.bpm): Install the app
+- [YouTube](https://www.youtube.com/@compilage): Dev logs, Android and Kotlin lessons, and security explained
+- [GitHub](https://github.com/compilage): Compilage on GitHub
+- [Email](mailto:compilage.dev@gmail.com): Questions, support and security reports

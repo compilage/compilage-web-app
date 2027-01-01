@@ -1,102 +1,55 @@
-# Compilage Website
+# Compilage website
 
-Official website for Compilage, a software organization focused on building apps, tools, and privacy-first software products from India.
+React, Vite and [Motion](https://motion.dev). Builds to static files.
 
-The site is built as a responsive React single-page application using Vite. It includes organization information, product highlights, contact details, and a featured product section for Byte Password Manager.
-
-## Features
-
-- Responsive layout for phones, tablets, and desktops
-- Compilage branding with SVG logo and favicon
-- Product showcase for Byte Password Manager
-- Local product media assets bundled through Vite
-- Smooth in-page navigation
-- Contact form UI and organization links
-- Production build support for Vercel and other static hosts
-
-## Tech Stack
-
-- React 19
-- Vite 8
-- JavaScript
-- CSS
-- Tailwind CSS CDN utilities
-- Font Awesome icons
-
-## Project Structure
-
-```txt
-compilage-website/
-+-- public/
-|   +-- compilage_logo.svg
-+-- src/
-|   +-- assets/
-|   |   +-- feature_graphic.png
-|   +-- App.jsx
-|   +-- App.css
-|   +-- index.css
-|   +-- main.jsx
-+-- index.html
-+-- package.json
-+-- vite.config.js
 ```
-
-## Getting Started
-
-Install dependencies:
-
-```bash
 npm install
+npm run dev       # work on it
+npm run build     # type-check and write dist/
+npm run preview   # serve dist/
 ```
 
-Start the development server:
+| File | What it holds |
+|---|---|
+| `src/pages/` | The seven pages and their text |
+| `src/pages.ts` | The list of pages |
+| `src/site.ts` | Email, YouTube, GitHub and Google Play links |
+| `src/enquiries.ts` | Sends project queries to Supabase |
+| `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
+| `src/Track.tsx`, `src/route.ts` | The three lanes that follow the page |
+| `src/parts/` | Logo, principles, Bynox shield, phone scenes, app screens, project list |
+| `src/assets/bynox/` | App screen mock-ups, exported from `mockups/bynox-screens.html` |
+| `*.html` | One entry per page, with its title and description |
 
-```bash
-npm run dev
-```
+## Project queries
 
-Build for production:
+The form at `/start` adds a row to the Supabase table `enquiries` (`kind`, `name`, `email`, `message`).
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local` and in Vercel, then rebuild.
+Without them, or if Supabase is unreachable, the form offers email instead.
 
-```bash
-npm run build
-```
+## AI agents and visitors without JavaScript
 
-Preview the production build locally:
+`public/llms.txt` describes the site for AI agents. Edit it by hand when the company, its projects or its pages change.
+`npm run build` also makes a plain copy of every page from its real text (`plain.ts`): a Markdown file such as
+`/bynox.md`, and a `<noscript>` block in the page's HTML. Nothing needs updating by hand there.
 
-```bash
-npm run preview
-```
+## Privacy policy and terms
 
-Run lint checks:
+The text is in `src/pages/Privacy.tsx` and `src/pages/Terms.tsx`. Update it, and the date in it, whenever the
+website or a Bynox app changes what it collects or which companies handle the data.
+Project queries must be deleted by hand in Supabase within 12 months, as the policy promises.
 
-```bash
-npm run lint
-```
+## Dark mode
 
-## Deployment
+The site follows the visitor's device until they use the sun/moon button, which is then remembered.
+Dark colours are the `:root[data-theme="dark"]` block in `src/styles.css`.
 
-This project is ready to deploy on Vercel.
+## Changing the track
 
-Use these Vercel settings:
+Place `<Way className="left" />` or `<Way className="right" />` where the lanes should cross the page.
+They drop to that height, then run across to that side. `data-start` marks where they begin, and
+`data-end` (three of them) or `data-stop` marks where they finish. Give each full-width section a
+`data-tone` (`light`, `company`, `teal` or `bynox`) to set the lane colours over it.
 
-```txt
-Framework Preset: Vite
-Build Command: npm run build
-Output Directory: dist
-Install Command: npm install
-Root Directory: project root
-```
-
-The root directory should be the folder that contains `package.json`, `index.html`, `src/`, `public/`, and `vite.config.js`.
-
-## Notes
-
-- Do not use `src/` as the Vercel root directory.
-- `dist/`, `node_modules/`, and log files should not be committed.
-- Keep private or local-only files listed in `.gitignore`.
-
-## Contact
-
-- Website: https://compilage.com
-- GitHub: https://github.com/compilage
-- Email: compilage.dev@gmail.com
+The phone scenes are illustrations with sample data. So are the screens under "Inside the app",
+which copy the real app. To change one, edit `mockups/bynox-screens.html` and export it as WebP, 800px wide.
