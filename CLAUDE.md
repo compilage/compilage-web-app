@@ -19,7 +19,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - **Glass:** only the header, the company section on Home and the Bynox page. Everything else stays solid. Use the `.glass` class, which has no live blur. Only the header and the Bynox shield use `backdrop-filter`; the cards on Home paint their frost and streak (`src/parts/Cards.tsx`), because live blur and inset shadows there dropped frames.
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.
 - **On the Bynox page the track stops at Password Manager.** Only a dotted line reaches Authenticator, because it is planned, not released.
-- The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" uses the owner's real screenshots, uncropped, in the order Dashboard, Language, Autofill, Theme. Ask before adding others.
+- The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" shows mock-ups of the real screens with sample data, in the order Dashboard, Language, Autofill, Theme, and is captioned that way. Their source is `mockups/bynox-screens.html`. Do not publish real screenshots: they show the owner's own vault.
 - **Project queries go to the Supabase `enquiries` table** (`src/enquiries.ts`), using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The key may only add rows, never read them. If sending fails, the page must say so and offer email.
 
 ## Motion rules

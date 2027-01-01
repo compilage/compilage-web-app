@@ -11,7 +11,7 @@ const SCREENS = [
     { src: theme, title: "Light or dark", alt: "App theme screen with System, Light and Dark choices" },
 ]
 
-/** Real app screenshots, uncropped. */
+/** Mock-ups of the real app screens with sample data. Source: mockups/bynox-screens.html */
 export const Screens = () => (
     <div className="screens" role="region" aria-label="Bynox app screens" tabIndex={0}>
         {SCREENS.map(({ src, title, alt }, i) => (
@@ -23,7 +23,7 @@ export const Screens = () => (
                 viewport={{ once: true }}
                 transition={{ type: "spring", bounce: 0.15, visualDuration: 0.5, delay: i * 0.08 }}
             >
-                <img src={src} alt={alt} width="640" height="1407" loading="lazy" decoding="async" />
+                <img src={src} alt={alt} width="800" height="1760" loading="lazy" decoding="async" />
                 <figcaption>{title}</figcaption>
             </motion.figure>
         ))}

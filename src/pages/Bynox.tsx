@@ -158,7 +158,7 @@ export function Bynox() {
                 </div>
                 <h2>Inside the app</h2>
                 <Screens />
-                <p className="cap">Real screens from Bynox</p>
+                <p className="cap">Recreated app screens with sample data</p>
                 <div className="rail wide">
                     <Way className="left" />
                 </div>
