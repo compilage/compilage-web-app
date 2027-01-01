@@ -39,6 +39,9 @@ const SECTIONS: Section[] = [
     [
         "Bynox Password Manager",
         <>
+            <p>
+                The app also has <a href="https://bynox.compilage.com/privacy/">its own privacy policy</a>, which covers the Bynox website too. This section says the same about the app.
+            </p>
             <p>There is no Bynox account and no cloud sync. Your passwords, cards and folders are stored on your phone. Backups go only to the place you choose.</p>
             <p>Sensitive fields such as usernames, passwords and card numbers are encrypted. Some details are not, such as website names, item dates and ordinary folder names.</p>
             <p>The app uses the internet only for the following.</p>
