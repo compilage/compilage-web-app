@@ -5,7 +5,7 @@ import { FeatureTabs, Phone, useFeatures } from "../parts/Phone"
 import { Code } from "../parts/Projects"
 import { Screens } from "../parts/Screens"
 import { Shield } from "../parts/Shield"
-import { PLAY_APP } from "../site"
+import { BYNOX, PLAY_APP } from "../site"
 import { useStill } from "../still"
 import { Way } from "../Track"
 import { Whole } from "../whole"
@@ -98,6 +98,9 @@ function Vault() {
                 <div className="actions">
                     <a className="btn main" href={PLAY_APP}>
                         Get it on Google Play
+                    </a>
+                    <a className="btn" href={BYNOX}>
+                        Visit the Bynox website
                     </a>
                 </div>
             </div>
