@@ -51,10 +51,10 @@ const SECTIONS: Section[] = [
                 <li>technical facts about the vault, such as its encryption version, when it was created, and whether a backup copy of its settings or fingerprint unlock exists</li>
             </ul>
             <p>We do not add passwords, card details or other vault items to these reports. Google keeps them for 90 days, then starts removing them. The app has no setting to turn them off.</p>
-            <p>The same service records when the app is opened, even if nothing goes wrong, so that we can see how often it crashes. This includes your phone model, Android version, app version and type of network connection. It does not include anything you do in the app or store in your vault.</p>
+            <p>The same service records when the app is opened, even if nothing goes wrong, so that we can see how often it crashes. This includes a random ID for that installation of the app, your phone model, Android version, app version and type of network connection. It does not include anything you do in the app or store in your vault.</p>
             <h3>Premium purchases</h3>
             <p>Google Play takes the payment. We never see your card or bank details. To check that a purchase is real, the app sends the purchase token, the product and the app version to our server, which runs on Google Firebase in the United States and asks Google Play. The server also receives your IP address, as any server does. The app repeats this check from time to time.</p>
-            <p>We do not keep a database of purchases. The server’s logs record the order ID, the time of purchase and a scrambled form of the token.</p>
+            <p>We do not keep a database of purchases. The server’s logs record the result of each check: the order ID, the product, the status and time of the purchase, the app version and a scrambled form of the token. These logs are deleted after 30 days.</p>
             <h3>App checks and updates</h3>
             <p>Firebase App Check and Google Play Integrity confirm that the app is genuine. Updates come from Google Play. Google handles this data under its own privacy policy.</p>
             <h3>Deleting your vault</h3>
