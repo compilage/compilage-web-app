@@ -34,7 +34,7 @@ const VAULT = [
     ["E", "Email", "meera@example.com"],
     ["S", "Shopping", "Mango-Tiger-82"],
     ["B", "Bank card", "4000 0000 0000"],
-    ["N", "Private note", "Locker key: drawer"],
+    ["T", "Travel", "Cedar-Kite-47"],
 ]
 
 const Vault = () => (

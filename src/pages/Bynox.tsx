@@ -92,7 +92,7 @@ function Vault() {
         <section className="vault" id="password-manager" data-tone="teal">
             <div className="head">
                 <h2 tabIndex={-1}>Password Manager</h2>
-                <p>Your passwords stay with you. Cards and notes too, all encrypted on your Android phone.</p>
+                <p>Your passwords and cards stay with you, encrypted on your Android phone.</p>
                 <div className="actions">
                     <a className="btn main" href={PLAY_APP}>
                         Get it on Google Play
@@ -170,7 +170,7 @@ export function Bynox() {
                             <h3>Password Manager</h3>
                             <p>Live on Google Play</p>
                             <ul>
-                                <li>Keeps passwords, cards and notes encrypted on your phone</li>
+                                <li>Keeps passwords and cards encrypted on your phone</li>
                                 <li>Unlocks with your master password, a PIN or your fingerprint</li>
                                 <li>Free to install, with premium features as one-time purchases</li>
                             </ul>
