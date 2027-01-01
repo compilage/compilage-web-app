@@ -1,3 +1,16 @@
+/* The Bynox app's fonts, only for its drawn screens. They hold basic Latin and the letters of "Русский". */
+@font-face {
+    font-family: "Merriweather";
+    font-weight: 500;
+    font-display: swap;
+    src: url(./assets/fonts/merriweather.woff2) format("woff2");
+}
+@font-face {
+    font-family: "Roboto Slab";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url(./assets/fonts/roboto-slab.woff2) format("woff2");
+}
 :root {
     --bg: #f3f4fc;
     --ink: #17142e;
@@ -1079,12 +1092,302 @@ a.stop:hover h3 {
     padding: 14px 14px 22px;
     border-radius: 34px;
 }
-.screens img {
-    display: block;
-    width: 100%;
-    height: auto;
+.app-phone {
+    overflow: hidden;
     border: 5px solid #041917;
     border-radius: 24px;
+}
+/* The app screens (src/parts/AppScreens.tsx), in the app's own light and dark colours */
+.app-screen {
+    --page: #f4f8f9;
+    --mist-a: #cfe5e4;
+    --mist-b: #d6dfe3;
+    --panel: #f8fbfc;
+    --card-1: #fff;
+    --card-2: #f2f7f8;
+    --card: #fff;
+    --edge: #d9e5e6;
+    --divide: rgba(12, 28, 34, 0.1);
+    --on: #0c1c22;
+    --off: #52636a;
+    --quiet: #64748b;
+    --brand: #167c80;
+    --tile: #eaf2f4;
+    --tile-edge: #d9e5e7;
+    --health: #1f6e35;
+    --health-rest: #ddebeb;
+    --bar: #f7fbfc;
+    --bar-edge: #d2e0e2;
+    --bar-on: #d5e8e8;
+    --fab: #3b7685;
+    --fab-edge: rgba(26, 95, 114, 0.28);
+    --pill-edge: rgba(22, 124, 128, 0.2);
+    --on-brand: #fff;
+    --good: #0a6b63;
+    --gold: rgba(184, 134, 11, 0.55);
+    --far: #8ca4ab;
+    --far-text: #c3cfd3;
+    --frame: #e5e8e7;
+    --picked: #fff;
+    display: block;
+    width: 100%;
+}
+:root[data-theme="dark"] .app-screen {
+    --page: #111820;
+    --mist-a: #1a3a44;
+    --mist-b: #22303c;
+    --panel: #1a2630;
+    --card-1: #223039;
+    --card-2: #1b2731;
+    --card: #1d2933;
+    --edge: rgba(84, 200, 181, 0.16);
+    --divide: rgba(255, 255, 255, 0.12);
+    --on: #ebf5f7;
+    --off: #b2bec3;
+    --quiet: #a4b2b8;
+    --brand: #54c8b5;
+    --tile: #263d45;
+    --tile-edge: rgba(84, 200, 181, 0.12);
+    --health: #34d399;
+    --health-rest: rgba(84, 200, 181, 0.12);
+    --bar: #0e2131;
+    --bar-edge: rgba(255, 255, 255, 0.16);
+    --bar-on: rgba(84, 200, 181, 0.16);
+    --fab: #17495a;
+    --fab-edge: rgba(84, 200, 181, 0.4);
+    --pill-edge: rgba(84, 200, 181, 0.24);
+    --on-brand: #111820;
+    --good: #4dd9cb;
+    --gold: rgba(229, 192, 106, 0.5);
+    --far: #34505a;
+    --far-text: #4a6670;
+    --frame: #33454f;
+    --picked: #14212a;
+}
+.app-screen text {
+    fill: var(--on);
+}
+.app-screen .serif {
+    font-family: "Merriweather", Georgia, serif;
+    font-weight: 500;
+}
+.app-screen .slab {
+    font-family: "Roboto Slab", Georgia, serif;
+    letter-spacing: 0.02em;
+}
+.app-screen .mid {
+    text-anchor: middle;
+}
+.app-screen .medium {
+    font-weight: 500;
+}
+.app-screen .bold {
+    font-weight: 700;
+}
+.app-screen .ink {
+    fill: var(--on);
+}
+.app-screen .soft {
+    fill: var(--off);
+}
+.app-screen .brand {
+    fill: var(--brand);
+    stroke: var(--brand);
+}
+.app-screen .quiet {
+    fill: var(--quiet);
+    stroke: var(--quiet);
+}
+.app-screen text.brand {
+    stroke: none;
+}
+.app-screen .white {
+    fill: #fff;
+    stroke: #fff;
+}
+.app-screen .gl > :not(.line) {
+    stroke: none;
+}
+.app-screen .line {
+    fill: none;
+}
+.app-screen .lens {
+    fill: #05080a;
+}
+.app-screen .page {
+    fill: var(--page);
+}
+.app-screen .mist-a {
+    stop-color: var(--mist-a);
+}
+.app-screen .mist-b {
+    stop-color: var(--mist-b);
+}
+.app-screen .g1 {
+    stop-color: var(--card-1);
+    stop-opacity: 0.95;
+}
+.app-screen .g2 {
+    stop-color: var(--card-2);
+    stop-opacity: 0.84;
+}
+.app-screen .head {
+    fill: var(--panel);
+    fill-opacity: 0.94;
+    stroke: var(--edge);
+    stroke-width: 2;
+}
+.app-screen .top {
+    fill: var(--panel);
+    fill-opacity: 0.5;
+}
+.app-screen .frost {
+    fill: url(#app-glass);
+    stroke: var(--edge);
+    stroke-width: 2;
+}
+.app-screen .tile {
+    fill: var(--tile);
+    stroke: var(--tile-edge);
+    stroke-width: 2;
+}
+.app-screen .tile.gold {
+    stroke: var(--gold);
+}
+.app-screen .chevron {
+    fill: none;
+    stroke: var(--quiet);
+    stroke-width: 3.5;
+}
+.app-screen .health-rest {
+    fill: none;
+    stroke: var(--health-rest);
+    stroke-width: 12.5;
+}
+.app-screen .health {
+    fill: none;
+    stroke: var(--health);
+    stroke-width: 12.5;
+    stroke-linecap: round;
+}
+.app-screen .nav-shade {
+    fill: #0c1c22;
+    fill-opacity: 0.08;
+}
+.app-screen .nav-bar {
+    fill: var(--bar);
+    stroke: var(--bar-edge);
+    stroke-width: 2.5;
+}
+.app-screen .nav-on {
+    fill: var(--bar-on);
+}
+.app-screen .fab {
+    fill: var(--fab);
+    stroke: var(--fab-edge);
+}
+.app-screen .split {
+    fill: none;
+    stroke: var(--divide);
+    stroke-width: 2;
+}
+.app-screen .sheet {
+    fill: var(--card);
+    stroke: var(--edge);
+    stroke-width: 2;
+}
+.app-screen .sheet-fill {
+    fill: var(--card);
+}
+.app-screen .inset {
+    fill: var(--tile);
+}
+.app-screen .outline {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 2.2;
+}
+.app-screen .tag-box {
+    fill: none;
+    stroke: var(--pill-edge);
+    stroke-width: 2;
+}
+.app-screen .good {
+    fill: var(--good);
+}
+.app-screen .solid {
+    fill: var(--brand);
+}
+.app-screen .waiting {
+    opacity: 0.45;
+}
+.app-screen .on-solid {
+    fill: var(--on-brand);
+}
+.app-screen :is(.radio, .switch-rest) {
+    fill: none;
+    stroke: var(--quiet);
+    stroke-width: 3;
+}
+.app-screen .radio-on circle {
+    fill: var(--card);
+    stroke: var(--brand);
+    stroke-width: 3;
+}
+.app-screen .radio-on .radio-dot {
+    fill: var(--brand);
+    stroke: none;
+}
+.app-screen .knob circle {
+    fill: var(--on-brand);
+}
+.app-screen .knob path {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 2.6;
+}
+.app-screen .knob-off {
+    fill: var(--quiet);
+}
+.app-screen .far {
+    fill: var(--far);
+}
+.app-screen .far-text {
+    fill: var(--far-text);
+}
+.app-screen .small-frame {
+    fill: var(--frame);
+    stroke: var(--edge);
+    stroke-width: 2;
+}
+.app-screen .picked {
+    fill: var(--picked);
+    stroke: var(--edge);
+    stroke-width: 2;
+}
+.app-screen .day .s-page {
+    fill: #f4f8f9;
+}
+.app-screen .day .s-card {
+    fill: #fff;
+}
+.app-screen .day .s-text {
+    fill: #536064;
+}
+.app-screen .day .s-hero {
+    fill: #0d3a4a;
+}
+.app-screen .night .s-page {
+    fill: #11191f;
+}
+.app-screen .night .s-card {
+    fill: #1f2b33;
+}
+.app-screen .night .s-text {
+    fill: #aeb8bc;
+}
+.app-screen .night .s-hero {
+    fill: #112a3e;
 }
 .screens figcaption {
     padding-inline: 6px;
