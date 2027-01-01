@@ -22,6 +22,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" shows mock-ups of the real screens with sample data, in the order Dashboard, Language, Autofill, Theme, and is captioned that way. Their source is `mockups/bynox-screens.html`. Do not publish real screenshots: they show the owner's own vault.
 - **Project queries go to the Supabase `enquiries` table** (`src/enquiries.ts`), using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The key may only add rows, never read them. If sending fails, the page must say so and offer email.
 
+- **AI agents:** `public/llms.txt` is written by hand; keep it true when facts or pages change. `plain.ts` builds the Markdown and `<noscript>` copies from the pages. Text that shows only after a click must also be shown when the `Whole` context is true, or the copies will miss it.
 - **Privacy policy and terms:** every statement was checked against the code, the Bynox app or the owner. Do not say that Bynox collects no data: it sends crash reports and purchase checks. If this site or the app starts collecting something new, update the policy and its date.
 
 ## Motion rules

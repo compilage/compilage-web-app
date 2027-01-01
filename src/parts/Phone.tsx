@@ -1,6 +1,7 @@
 import { animate, AnimatePresence, motion, useInView } from "motion/react"
-import { useEffect, useRef, useState, type KeyboardEvent } from "react"
+import { useContext, useEffect, useRef, useState, type KeyboardEvent } from "react"
 import { useStill } from "../still"
+import { Whole } from "../whole"
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
 const NOISE = "#%&*+=?@$"
@@ -161,6 +162,7 @@ type Features = ReturnType<typeof useFeatures>
 
 export function Phone({ at, phone, inView }: Features) {
     const Scene = FEATURES[at].scene
+    if (useContext(Whole)) return null
     return (
         <div className="phone" ref={phone} id="phone" role="tabpanel" aria-labelledby={`tab${at}`}>
             <div className="screen" aria-hidden="true">
@@ -193,6 +195,16 @@ export function FeatureTabs({ at, pick }: Features) {
         pick(at + step)
         ;(list.current!.children[(at + step + FEATURES.length) % FEATURES.length] as HTMLElement).focus()
     }
+    if (useContext(Whole))
+        return (
+            <ul>
+                {FEATURES.map((f) => (
+                    <li key={f.title}>
+                        {f.title}. {f.text}
+                    </li>
+                ))}
+            </ul>
+        )
     return (
         <div>
             <div className="tabs" role="tablist" aria-label="Bynox features" aria-orientation="vertical" ref={list} onKeyDown={key}>

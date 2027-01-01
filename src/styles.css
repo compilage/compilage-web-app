@@ -1410,6 +1410,21 @@ figcaption {
     color: var(--violet);
     text-underline-offset: 3px;
 }
+/* The copy of each page for visitors without JavaScript, made by plain.ts */
+.plain {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 24px;
+}
+.plain nav {
+    flex-wrap: wrap;
+}
+.plain > * {
+    margin-block: 18px;
+}
+.plain h2 {
+    margin-top: 56px;
+}
 /* Privacy policy and terms */
 .legal h2 {
     font-size: clamp(25px, 2.7vw, 38px);

@@ -1,8 +1,9 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
+import { plain } from "./plain"
 
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), plain()],
     appType: "mpa",
     server: { allowedHosts: [".trycloudflare.com"] },
     preview: { allowedHosts: [".trycloudflare.com"] },

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useInView } from "motion/react"
-import { useRef, useState } from "react"
+import { useContext, useRef, useState } from "react"
 import { jump } from "../nav"
 import { FeatureTabs, Phone, useFeatures } from "../parts/Phone"
 import { Code } from "../parts/Projects"
@@ -8,6 +8,7 @@ import { Shield } from "../parts/Shield"
 import { PLAY_APP } from "../site"
 import { useStill } from "../still"
 import { Way } from "../Track"
+import { Whole } from "../whole"
 
 const SNAP = { type: "spring", bounce: 0.35, visualDuration: 0.4 } as const
 
@@ -59,6 +60,7 @@ const FAQ = [
 
 function Questions() {
     const [open, setOpen] = useState(0)
+    const whole = useContext(Whole)
     return (
         <div className="faq">
             {FAQ.map(([q, a], i) => (
@@ -73,7 +75,7 @@ function Questions() {
                     </h3>
                     <div id={`a${i}`}>
                         <AnimatePresence initial={false}>
-                            {open === i && (
+                            {(open === i || whole) && (
                                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: "spring", bounce: 0, visualDuration: 0.3 }} style={{ overflow: "hidden" }}>
                                     <p>{a}</p>
                                 </motion.div>

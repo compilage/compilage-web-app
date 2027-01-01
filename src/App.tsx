@@ -1,28 +1,13 @@
 import { motion, MotionConfig, stagger, useAnimate, useReducedMotion } from "motion/react"
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { NavContext, Link, clean } from "./nav"
 import { ThemeButton } from "./theme"
 import { StillProvider, useStill } from "./still"
 import { MarkIcon } from "./parts/Mark"
 import { Track } from "./Track"
 import { GITHUB, YOUTUBE } from "./site"
-import { Home } from "./pages/Home"
-import { Bynox } from "./pages/Bynox"
-import { About } from "./pages/About"
-import { Contact } from "./pages/Contact"
-import { Start } from "./pages/Start"
-import { Privacy } from "./pages/Privacy"
-import { Terms } from "./pages/Terms"
+import { PAGES } from "./pages"
 
-const PAGES: Record<string, { title: string; view: ComponentType }> = {
-    "/": { title: "Compilage", view: Home },
-    "/bynox": { title: "Bynox Ecosystem", view: Bynox },
-    "/about": { title: "About Compilage", view: About },
-    "/contact": { title: "Contact Compilage", view: Contact },
-    "/start": { title: "Start a project with Compilage", view: Start },
-    "/privacy": { title: "Privacy policy | Compilage", view: Privacy },
-    "/terms": { title: "Terms and conditions | Compilage", view: Terms },
-}
 const NAV = [
     ["/bynox", "Bynox"],
     ["/about", "About"],

@@ -12,6 +12,7 @@ npm run preview   # serve dist/
 | File | What it holds |
 |---|---|
 | `src/pages/` | The seven pages and their text |
+| `src/pages.ts` | The list of pages |
 | `src/site.ts` | Email, YouTube, GitHub and Google Play links |
 | `src/enquiries.ts` | Sends project queries to Supabase |
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
@@ -25,6 +26,12 @@ npm run preview   # serve dist/
 The form at `/start` adds a row to the Supabase table `enquiries` (`kind`, `name`, `email`, `message`).
 Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local` and in Vercel, then rebuild.
 Without them, or if Supabase is unreachable, the form offers email instead.
+
+## AI agents and visitors without JavaScript
+
+`public/llms.txt` describes the site for AI agents. Edit it by hand when the company, its projects or its pages change.
+`npm run build` also makes a plain copy of every page from its real text (`plain.ts`): a Markdown file such as
+`/bynox.md`, and a `<noscript>` block in the page's HTML. Nothing needs updating by hand there.
 
 ## Privacy policy and terms
 
