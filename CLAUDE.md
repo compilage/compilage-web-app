@@ -11,7 +11,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 
 ## Design decisions
 
-- **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links, the save button).
+- **Concept:** the three lines leaving the logo's C become one continuous track that draws itself on scroll and ends in something meaningful on each page (video series, roadmap, principles, links, the send button).
 - **Five pages:** Home, Bynox, About, Contact, Start (`/start`, the project query form). Each has its own HTML entry with its title and description; navigation between them is client-side (`src/nav.tsx`, `src/App.tsx`).
 - **Call Compilage a company**, never an "independent software maker". Call the work "our projects", not "what we make".
 - **Home is about the company.** "Our projects" lists exactly two projects, Bynox Ecosystem and Som, each with a short detail. Password Manager and Authenticator are sub-projects of Bynox: named on Home, detailed on the Bynox page.
@@ -20,7 +20,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.
 - **On the Bynox page the track stops at Password Manager.** Only a dotted line reaches Authenticator, because it is planned, not released.
 - The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" uses the owner's real screenshots, uncropped, in the order Dashboard, Language, Autofill, Theme. Ask before adding others.
-- **Project queries are saved in the visitor's browser only** (`src/enquiries.ts`) until Supabase is connected. Until then the page must say so and offer email, or queries are lost.
+- **Project queries go to the Supabase `enquiries` table** (`src/enquiries.ts`), using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The key may only add rows, never read them. If sending fails, the page must say so and offer email.
 
 ## Motion rules
 

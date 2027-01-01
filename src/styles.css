@@ -1399,7 +1399,7 @@ figcaption {
     border-color: var(--error);
 }
 .step .actions {
-    margin-top: 0;
+    margin-top: 18px;
 }
 .two {
     display: grid;
@@ -1411,21 +1411,21 @@ figcaption {
     color: var(--error);
     font-weight: 600;
 }
-.btn:disabled {
+.btn[aria-disabled="true"] {
     opacity: 0.6;
 }
-.saved {
+.sent {
     margin-block: 0;
 }
-.saved > div {
+.sent > div {
     padding: 20px 0;
     border-bottom: 2px solid var(--line);
 }
-.saved dt {
+.sent dt {
     color: var(--soft);
     font-size: 17px;
 }
-.saved dd {
+.sent dd {
     margin: 4px 0 0;
     font-size: 22px;
     white-space: pre-wrap;

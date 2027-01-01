@@ -13,12 +13,18 @@ npm run preview   # serve dist/
 |---|---|
 | `src/pages/` | The five pages and their text |
 | `src/site.ts` | Email, YouTube, GitHub and Google Play links |
-| `src/enquiries.ts` | Saves project queries, for now in the visitor's browser |
+| `src/enquiries.ts` | Sends project queries to Supabase |
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
 | `src/Track.tsx`, `src/route.ts` | The three lanes that follow the page |
 | `src/parts/` | Logo, principles, Bynox shield, phone scenes, app screenshots, project list |
 | `src/assets/bynox/` | App screenshots, resized only |
 | `*.html` | One entry per page, with its title and description |
+
+## Project queries
+
+The form at `/start` adds a row to the Supabase table `enquiries` (`kind`, `name`, `email`, `message`).
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local` and in Vercel, then rebuild.
+Without them, or if Supabase is unreachable, the form offers email instead.
 
 ## Dark mode
 

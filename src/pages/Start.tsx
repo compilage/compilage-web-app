@@ -1,6 +1,6 @@
 import { motion } from "motion/react"
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
-import { KINDS, saveEnquiry, type Enquiry } from "../enquiries"
+import { KINDS, sendEnquiry, type Enquiry } from "../enquiries"
 import { Copy } from "../parts/Copy"
 import { EMAIL, mailto } from "../site"
 import { Way } from "../Track"
@@ -61,7 +61,7 @@ const Step = ({ children, last, live }: { children: ReactNode; last?: boolean; l
     </div>
 )
 
-function Form({ value, onChange, onSaved }: { value: Enquiry; onChange: (e: Enquiry) => void; onSaved: (e: Enquiry) => void }) {
+function Form({ value, onChange, onSent }: { value: Enquiry; onChange: (e: Enquiry) => void; onSent: (e: Enquiry) => void }) {
     const [errors, setErrors] = useState<Errors>({})
     const [failed, setFailed] = useState(false)
     const [busy, setBusy] = useState(false)
@@ -82,9 +82,10 @@ function Form({ value, onChange, onSaved }: { value: Enquiry; onChange: (e: Enqu
         setBusy(true)
         setFailed(false)
         try {
-            await saveEnquiry(clean)
-            onSaved(clean)
-        } catch {
+            await sendEnquiry(clean)
+            onSent(clean)
+        } catch (error) {
+            console.error(error)
             setFailed(true)
             setBusy(false)
         }
@@ -146,15 +147,20 @@ function Form({ value, onChange, onSaved }: { value: Enquiry; onChange: (e: Enqu
                     </div>
                 </Step>
                 <Step last>
-                    <button className="btn main" disabled={busy}>
-                        Save and continue
+                    <button className="btn main" aria-disabled={busy}>
+                        {busy ? "Sending…" : "Send query"}
                     </button>
-                    <p className="cap">Your query is saved in this browser. Next, you can email it to us.</p>
                     <div role="alert">
                         {failed && (
-                            <p className="problem">
-                                This browser could not save your query. Please email it to <a href={mailto("New project", summary(value))}>{EMAIL}</a>.
-                            </p>
+                            <>
+                                <p className="problem">Your query was not sent. Try again, or email it to {EMAIL}.</p>
+                                <div className="actions">
+                                    <a className="btn" href={mailto(`New project: ${value.kind}`, summary(value))}>
+                                        Send by email
+                                    </a>
+                                    <Copy text={summary(value)} label="Copy query" failed="Could not copy" />
+                                </div>
+                            </>
                         )}
                     </div>
                 </Step>
@@ -163,10 +169,10 @@ function Form({ value, onChange, onSaved }: { value: Enquiry; onChange: (e: Enqu
     )
 }
 
-function Saved({ value, onAgain }: { value: Enquiry; onAgain: () => void }) {
+function Sent({ value, onAgain }: { value: Enquiry; onAgain: () => void }) {
     return (
         <>
-            <dl className="saved">
+            <dl className="sent">
                 <div>
                     <dt>Project</dt>
                     <dd>{value.kind}</dd>
@@ -187,18 +193,9 @@ function Saved({ value, onAgain }: { value: Enquiry; onAgain: () => void }) {
             </div>
             <div className="steps">
                 <Step last live>
-                    <div className="actions">
-                        <a className="btn main" href={mailto(`New project: ${value.kind}`, summary(value))}>
-                            Send by email
-                        </a>
-                        <Copy text={summary(value)} label="Copy query" failed="Could not copy" />
-                        <button type="button" className="btn" onClick={onAgain}>
-                            Write another
-                        </button>
-                    </div>
-                    <p className="cap">
-                        No email app? Copy your query and send it to {EMAIL}.
-                    </p>
+                    <button type="button" className="btn" onClick={onAgain}>
+                        Write another
+                    </button>
                 </Step>
             </div>
         </>
@@ -207,7 +204,7 @@ function Saved({ value, onAgain }: { value: Enquiry; onAgain: () => void }) {
 
 export function Start() {
     const [value, setValue] = useState(EMPTY)
-    const [saved, setSaved] = useState(false)
+    const [sent, setSent] = useState(false)
     const title = useRef<HTMLHeadingElement>(null)
     const first = useRef(true)
 
@@ -218,34 +215,32 @@ export function Start() {
         }
         window.scrollTo(0, 0)
         title.current?.focus({ preventScroll: true })
-    }, [saved])
+    }, [sent])
 
     return (
         <section className="chero start" data-tone="light">
             <h1 ref={title} tabIndex={-1}>
-                {saved ? "Saved. Now send it to us" : "What can we build for you?"}
+                {sent ? "Thank you. We have your query" : "What can we build for you?"}
             </h1>
             <p>
-                {saved
-                    ? "Your query is only in this browser so far. Send it by email so it reaches us."
-                    : "Tell us about the website or Android app you have in mind."}
+                {sent ? `We will reply to ${value.email}.` : "Tell us about the website or Android app you have in mind."}
             </p>
             <Enter />
-            {saved ? (
-                <Saved
+            {sent ? (
+                <Sent
                     value={value}
                     onAgain={() => {
                         setValue({ ...EMPTY, name: value.name, email: value.email })
-                        setSaved(false)
+                        setSent(false)
                     }}
                 />
             ) : (
                 <Form
                     value={value}
                     onChange={setValue}
-                    onSaved={(e) => {
+                    onSent={(e) => {
                         setValue(e)
-                        setSaved(true)
+                        setSent(true)
                     }}
                 />
             )}
