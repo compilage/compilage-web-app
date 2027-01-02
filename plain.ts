@@ -1,5 +1,6 @@
 // Makes a plain copy of every page from its real text, for AI agents and anything else that does not
 // run JavaScript: a Markdown file (/bynox.md) and a <noscript> block inside the page's HTML.
+import { existsSync } from "node:fs"
 import react from "@vitejs/plugin-react"
 import { createServer, type Plugin } from "vite"
 
@@ -143,6 +144,7 @@ export function plain(): Plugin {
     let pages: Page[] = []
     type Bundle = Record<string, { type: string; originalFileNames?: string[] }>
     const images = (bundle: Bundle) => (src: string) => {
+        if (existsSync(`public${src}`)) return src
         const found = Object.entries(bundle).find(([, f]) => f.originalFileNames?.some((n) => src.endsWith(n)))
         if (!found) throw new Error(`plain.ts could not find the built file for ${src}`)
         return `/${found[0]}`

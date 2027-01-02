@@ -18,7 +18,8 @@ npm run preview   # serve dist/
 | `src/styles.css` | All styles. Colours and lane sizes are the variables at the top |
 | `src/Track.tsx`, `src/route.ts` | The three lanes that follow the page |
 | `src/parts/` | Logo, principles, Bynox shield, phone scenes, app screens, project list |
-| `src/assets/bynox/` | App screen mock-ups, exported from `mockups/bynox-screens.html` |
+| `src/assets/fonts/` | The Bynox app's fonts, used only in its drawn screens |
+| `public/app-screens/` | Pictures of the app screens for the Markdown copies, exported from `mockups/bynox-screens.html` |
 | `*.html` | One entry per page, with its title and description |
 
 ## Project queries
@@ -52,4 +53,5 @@ They drop to that height, then run across to that side. `data-start` marks where
 `data-tone` (`light`, `company`, `teal` or `bynox`) to set the lane colours over it.
 
 The phone scenes are illustrations with sample data. So are the screens under "Inside the app",
-which copy the real app. To change one, edit `mockups/bynox-screens.html` and export it as WebP, 800px wide.
+which copy the real app and follow the site's theme. To change one, edit `src/parts/AppScreens.tsx`. Then edit
+`mockups/bynox-screens.html` too and export it as WebP, 800px wide, for the Markdown copies.

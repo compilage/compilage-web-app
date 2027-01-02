@@ -4,7 +4,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 
 ## Working rules
 
-- Work on the `redesign-with-motion` branch. Do not merge to `main` until the owner says so: `main` deploys to production on Vercel. Every pushed branch gets a Vercel preview.
+- Start a new branch from `main` for each change. Do not merge to `main` until the owner says so: `main` deploys to production on Vercel. Every pushed branch gets a Vercel preview.
 - If something is unclear, stop and ask. Do not assume.
 - Do not invent product claims. Facts come from the existing page text.
 - Keep the existing `.gitignore`. It keeps `.env.local`, `SUPABASE_SETUP.md` and logs out of Git.
@@ -19,7 +19,7 @@ Marketing site for Compilage, a software design company in India, and its projec
 - **Glass:** only the header, the company section on Home and the Bynox page. Everything else stays solid. Use the `.glass` class, which has no live blur. Only the header and the Bynox shield use `backdrop-filter`; the cards on Home paint their frost and streak (`src/parts/Cards.tsx`), because live blur and inset shadows there dropped frames.
 - **Type:** Funnel Display for headings, Funnel Sans for text, self-hosted.
 - **On the Bynox page the track stops at Password Manager.** Only a dotted line reaches Authenticator, because it is planned, not released.
-- The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" shows mock-ups of the real screens with sample data, in the order Dashboard, Language, Autofill, Theme, and is captioned that way. Their source is `mockups/bynox-screens.html`. Do not publish real screenshots: they show the owner's own vault.
+- The phone with feature tabs and the "See it at work" panels are illustrations with sample data and are captioned that way. "Inside the app" shows drawings of the real screens with sample data, in the order Dashboard, Language, Autofill, Theme, and is captioned that way. They are drawn in `src/parts/AppScreens.tsx`, follow the site's theme and move once, when in view. The pictures in `public/app-screens/` are only for the Markdown copies; their source is `mockups/bynox-screens.html`. Do not publish real screenshots: they show the owner's own vault.
 - **Project queries go to the Supabase `enquiries` table** (`src/enquiries.ts`), using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The key may only add rows, never read them. If sending fails, the page must say so and offer email.
 
 - **AI agents:** `public/llms.txt` is written by hand; keep it true when facts or pages change. `plain.ts` builds the Markdown and `<noscript>` copies from the pages. Text that shows only after a click must also be shown when the `Whole` context is true, or the copies will miss it.
